@@ -1,5 +1,7 @@
 # Codex PCB 设计与验证工具集
 
+**[下载 v1.0.0 正式版](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.0.0)**　·　[Windows 单文件安装器](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Install-Codex-PCB-v1.0.0.cmd)　·　[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Codex-PCB-v1.0.0-windows-x64.zip)　·　[更新记录](CHANGELOG.md)
+
 用中文把硬件需求交给 Codex，围绕 **KiCad 10** 完成原理图、PCB 布局布线、工程审查、仿真与制造资料准备。8 个技能共用一个入口 `$pcb-design-workflow`，可以从零设计，也可以接手已有工程的某一步。
 
 **开发环境模型**　GPT-6.3 Astra（Codex 配置标识 `gpt-6.3-astra`）
@@ -10,18 +12,21 @@
 
 ## 第一次怎么用
 
-在 Windows PowerShell 中把仓库放在一个长期保留的目录。先查看安装脚本和它将创建的链接。
+**Windows 10/11 x64，任选一种方式即可。** 首次完整安装需要联网。从空环境起步约下载 1.9 GB，建议预留 12 GB 本地空间。已有兼容工具会优先复用。
 
-```powershell
-git clone https://github.com/5zijishuode/codex-pcb-design-skills.git
-cd codex-pcb-design-skills
-.\install.ps1 -WhatIf
-.\install.ps1
-```
+| 想怎么装 | 操作 |
+|---|---|
+| 双击安装 | 下载 [Install-Codex-PCB-v1.0.0.cmd](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Install-Codex-PCB-v1.0.0.cmd)，核对[校验值](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/SHA256SUMS.txt)，双击。程序放在 `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.0.0`。 |
+| 指定盘符 | 下载[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Codex-PCB-v1.0.0-windows-x64.zip)，**先全部解压**到长期保留的目录，再双击 `一键安装.cmd` 或 `setup.cmd`。 |
+| 已经克隆仓库 | 更新到正式版本后，在仓库根目录运行 `.\setup.cmd`。按需使用 `.\setup.cmd -Profile Core` 只装设计工具。 |
 
-安装脚本把八个技能链接到当前用户的 Codex 技能目录，遇到同名技能会停下。**KiCad、MCP 服务、布线器和求解器需要另行准备**，按任务选择即可。也可以把本仓库地址发给 Codex，让它按[安装说明](docs/setup.md)代办。
+安装器检查同名技能，按需配置 Codex CLI、KiCad 10、Python、Node.js、KiCad MCP、两套布线引擎和仿真工具。自检还会用示例板验证 DRC 和引脚连接。看到 **Codex Skills 8/8** 和 **Ready** 后，新开 Codex 对话。如果电脑上没有桌面应用，可把工程目录拖到 `启动Codex.cmd` 上使用命令行。首次登录由本人完成。
 
-在 Codex 中打开目标工程，或附上需求和项目路径。下面这段可以直接发送。
+> 安装器和 ZIP 都不包含第三方软件。安装时从上游获取锁定版本，工具和下载缓存保存在本地。已有同名技能会在下载工具前提示冲突。不要在首次安装后移动或删除安装目录。遇到网络、权限或版本问题，请查看[安装与排障](docs/setup.md)。
+
+### 直接让 AI 开始设计
+
+打开目标工程或附上工程路径。把下列任务发给 Codex。
 
 ```text
 $pcb-design-workflow 请根据当前原理图完成 PCB，保留板框、安装孔和锁定接口。

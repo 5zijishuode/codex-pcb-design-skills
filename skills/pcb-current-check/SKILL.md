@@ -5,7 +5,7 @@ description: 按负载设计电源与回流通道，复核多层载流、压降�
 
 # 电源与回流载流核查
 
-先按本技能目录的真实路径找到 `skills` 的上级仓库。命令示例使用 `PCB_SKILL_ROOT`、`KICAD_PYTHON` 和 `KICAD_CLI`，在当前进程按[环境说明](../../docs/setup.md)解析。可选工具需另装。缺少依赖时先完成可验证的范围。
+先解析本技能目录联接的真实目标，取 `skills` 的上级目录作为工具仓库。若仓库下已有 `.pcb/runtime.json`，优先用该仓库的 `pcb.cmd` 调用工具。将示例中的 Python、Node 和 kicad-cli 分别替换为 `pcb.cmd python`、`pcb.cmd node`、`pcb.cmd cli`，保留参数和工程工作目录。首次使用或工具异常时运行 `pcb.cmd doctor`。需要布线、仿真或本地桥接时用 `pcb.cmd route`、`pcb.cmd sim`、`pcb.cmd bridge`。只执行可信安装目录的命令。手工安装、缺项或升级见[环境说明](../../docs/setup.md)，缺少依赖时先完成可验证的范围。
 
 **设计与复核**　先按输入、启动与负载计算供电及回流预算，指导铜层、走线和过孔设计。结合实铜、接插件、孔壁和温度复算最差工况，标注真正限制余量的位置。 按[设计与合理性复核](../pcb-design-workflow/references/design-review-zh.md)执行相关部分。由 Codex 操作工具，用户只需说明目标。
 

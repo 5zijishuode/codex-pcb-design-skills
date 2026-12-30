@@ -1,0 +1,39 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+if not defined LOCALAPPDATA goto failed
+set "PCB_RELEASE=Codex-PCB-@TAG@"
+set "PCB_BASE=%LOCALAPPDATA%\CodexPCB"
+set "PCB_ARCHIVE=%PCB_RELEASE%-windows-x64.zip"
+set "PCB_URL=https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/@TAG@/%PCB_ARCHIVE%"
+set "PCB_SHA=@SHA@"
+echo Codex PCB @TAG@ - Windows x64
+echo Install folder: "%PCB_BASE%\%PCB_RELEASE%"
+echo This downloads the verified release, then installs missing tools for this user.
+echo Allow 12 GB free space and an internet connection for a fresh installation.
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command ^
+  "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue';" ^
+  "$base=$env:PCB_BASE; [void][IO.Directory]::CreateDirectory($base);" ^
+  "$archive=Join-Path $base $env:PCB_ARCHIVE; $app=Join-Path $base $env:PCB_RELEASE;" ^
+  "function Get-Digest($stream){$sha=[Security.Cryptography.SHA256]::Create();try{return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','')}finally{$stream.Dispose();$sha.Dispose()}};" ^
+  "if(!(Test-Path -LiteralPath $archive) -or (Get-Digest ([IO.File]::OpenRead($archive))) -ne $env:PCB_SHA){" ^
+  " [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;" ^
+  " $tmp=$archive+'.'+[guid]::NewGuid().ToString('N')+'.part';" ^
+  " Invoke-WebRequest -UseBasicParsing -Uri $env:PCB_URL -OutFile $tmp -TimeoutSec 180;" ^
+  " if((Get-Digest ([IO.File]::OpenRead($tmp))) -ne $env:PCB_SHA){throw 'Archive SHA-256 mismatch. Stopped.'};" ^
+  " Move-Item -LiteralPath $tmp -Destination $archive -Force };" ^
+  "Add-Type -AssemblyName System.IO.Compression.FileSystem;" ^
+  "if(!(Test-Path -LiteralPath $app)){" ^
+  " $stage=Join-Path $base ([guid]::NewGuid().ToString('N'));" ^
+  " [IO.Compression.ZipFile]::ExtractToDirectory($archive,$stage);" ^
+  " [IO.Directory]::Move((Join-Path $stage $env:PCB_RELEASE),$app);[IO.Directory]::Delete($stage,$false) };" ^
+  "$zip=[IO.Compression.ZipFile]::OpenRead($archive);try{foreach($entry in $zip.Entries){" ^
+  " if(!$entry.Name){continue}; $path=Join-Path $base $entry.FullName;" ^
+  " if((Get-Digest $entry.Open()) -ne (Get-Digest ([IO.File]::OpenRead($path)))){throw ('Local file changed. Preserved: '+$path)}" ^
+  "}}finally{$zip.Dispose()}"
+if errorlevel 1 goto failed
+"%PCB_BASE%\%PCB_RELEASE%\setup.cmd" %*
+exit /b %errorlevel%
+:failed
+echo Setup stopped. Check the error above or download the ZIP from the GitHub release page.
+if "%~1"=="" pause
+exit /b 1

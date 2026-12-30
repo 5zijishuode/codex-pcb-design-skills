@@ -5,7 +5,7 @@ description: 读取、建立和修改 KiCad 工程，检查 MCP、布线和仿�
 
 # KiCad 工具与读写约束
 
-先按本技能目录的真实路径找到 `skills` 的上级仓库。命令示例使用 `PCB_SKILL_ROOT`、`KICAD_PYTHON` 和 `KICAD_CLI`，在当前进程按[环境说明](../../docs/setup.md)解析。可选工具需另装。缺少依赖时先完成可验证的范围。
+先解析本技能目录联接的真实目标，取 `skills` 的上级目录作为工具仓库。若仓库下已有 `.pcb/runtime.json`，优先用该仓库的 `pcb.cmd` 调用工具。将示例中的 Python、Node 和 kicad-cli 分别替换为 `pcb.cmd python`、`pcb.cmd node`、`pcb.cmd cli`，保留参数和工程工作目录。首次使用或工具异常时运行 `pcb.cmd doctor`。需要布线、仿真或本地桥接时用 `pcb.cmd route`、`pcb.cmd sim`、`pcb.cmd bridge`。只执行可信安装目录的命令。手工安装、缺项或升级见[环境说明](../../docs/setup.md)，缺少依赖时先完成可验证的范围。
 
 **设计与复核**　确认活动板、库、层次页和未保存改动。对授权的设计写入后重新打开，核对文件版本、位号、网络、锁定项和实际几何。 按[设计与合理性复核](../pcb-design-workflow/references/design-review-zh.md)执行相关部分。由 Codex 操作工具，用户只需说明目标。
 
@@ -15,7 +15,7 @@ description: 读取、建立和修改 KiCad 工程，检查 MCP、布线和仿�
 
 ## 工具选择
 
-- 本机优先核实 `$env:KICAD_CLI`、同目录 python.exe 的 pcbnew 和 Node 18+。脚本使用 KICAD_CLI、KICAD_PYTHON、KICAD_PROJECT、KICAD_MCP_SERVER 覆盖默认值。检查已注册的 kicad 服务，不自行重装或覆盖 Codex 配置。
+- 手动配置时核实 `$env:KICAD_CLI`、`$env:KICAD_PYTHON` 的 pcbnew 和 Node.js。独立虚拟环境和 CLI 可能位于不同目录。脚本使用 KICAD_CLI、KICAD_PYTHON、KICAD_PROJECT、KICAD_MCP_SERVER 覆盖默认值。检查已注册的 kicad 服务，不自行重装或覆盖 Codex 配置。
 - 批量操作在 [scripts](../pcb-design-workflow/scripts/README.md) 所在目录运行。仅在确需桥接时运行 `node mcp_bridge.mjs --server "<已核实的 dist/index.js>"`，默认监听本机 8791。用 `node mcp.mjs schema 工具名` 查参数。设置 KICAD_PROJECT 指向确定的 .kicad_pro，先 open，再用 `node mcp.mjs batch calls.json --open --save` 执行经检查的写入。只读不用 --save。PowerShell 优先传 JSON 文件。
 - 保存生成器和本轮独立调用文件。先检查生成器退出状态、输入版本和输出时间。关键写入失败时停止该批次，核实磁盘和服务状态后再恢复，不能直接重放非幂等新增动作。
 

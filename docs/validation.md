@@ -2,10 +2,23 @@
 
 发布前在 Windows x64、KiCad 10.0.8 的本地环境中执行。以下均为合成样板或独立电路。工具和路径见[环境说明](setup.md)，示例启动命令从仓库根目录运行。
 
+## v1.0.0 安装验证
+
+- 在 Windows x64 的独立目录测试，强制忽略系统已装工具，使用带中文及空格的路径，验证 KiCad 10.0.8、Python 环境、双布线器、MCP 后端与求解器。另测保留已有 KiCad 和 Node 的 Core 安装、缓存离线安装与重复运行。
+- 在隔离的 Codex 会话中通过 `skills/list` 读取目录联接，确认 8/8 被发现并启用，加载错误为 0。测试覆盖桌面环境附带的 CLI 与独立 CLI 0.180.0。
+- `doctor` 检测当前安装，`--review` 还会实际启动 MCP Python 后端并运行六层板回归。独立的安装器测试只操作临时目录，覆盖锁文件、缓存校验、解包路径、失败回退、保护已有目录与安装卸载。
+
+```powershell
+.\pcb.cmd doctor --review
+.\pcb.cmd python .\tests\check_installer.py
+```
+
+下面的命令用于通过一键安装配置的环境。手工环境可以将 `.\pcb.cmd python` 换为已配置好的 KiCad Python。
+
 ## 不依赖仿真器的检查
 
 ```powershell
-& $env:KICAD_PYTHON .\tests\check_review.py
+.\pcb.cmd review
 ```
 
 1. 对 [六层板的三个修订版](../examples/design-review) 分别在临时副本运行原生 PCB DRC 和独立几何检查。确认读取前后输入板的文件摘要一致。
@@ -19,7 +32,7 @@
 
 ```powershell
 $out = Join-Path $PWD ('reports/route-' + [guid]::NewGuid().ToString('N'))
-& $env:KICAD_PYTHON .\skills\pcb-routing\scripts\route_multilayer.py .\examples\routing\route6.kicad_pcb --net SIG0 --net SIG1 --net SIG2 --layers 'F.Cu,In2.Cu,In3.Cu' --engine both --passes 8 --timeout 150 --out $out
+.\pcb.cmd route .\examples\routing\route6.kicad_pcb --net SIG0 --net SIG1 --net SIG2 --layers 'F.Cu,In2.Cu,In3.Cu' --engine both --passes 8 --timeout 150 --out $out
 ```
 
 | 本次试布 | 未连接 | 新增线长 | 新增过孔 | DRC 错误 |
@@ -35,10 +48,9 @@ $out = Join-Path $PWD ('reports/route-' + [guid]::NewGuid().ToString('N'))
 先完成所需工具的配置。未装齐依赖时，可在单组命令后追加 `--only` 和下表中的一个任务名，如 `--only transient`。每次运行在 `reports/` 创建独立目录，先看 `report.html`，再核对 `summary.json`、`inputs.json` 和求解日志。
 
 ```powershell
-$run = '.\skills\pcb-design-workflow\scripts\sim\run.py'
-& $env:KICAD_PYTHON $run --demo
-& $env:KICAD_PYTHON $run --config .\examples\demo\advanced.json
-& $env:KICAD_PYTHON $run --config .\examples\immunity\immunity.json
+.\pcb.cmd sim --demo
+.\pcb.cmd sim --config .\examples\demo\advanced.json
+.\pcb.cmd sim --config .\examples\immunity\immunity.json
 ```
 
 | 输入 | 任务 | 发布前结果 |
@@ -63,11 +75,11 @@ $run = '.\skills\pcb-design-workflow\scripts\sim\run.py'
 ### 用数值检查防止回归
 
 ```powershell
-& $env:KICAD_PYTHON .\tests\selftest.py
-& $env:KICAD_PYTHON .\tests\check_3d.py
-& $env:KICAD_PYTHON .\tests\check_advanced.py
-& $env:KICAD_PYTHON .\tests\check_immunity.py
-& $env:KICAD_PYTHON .\tests\check_immunity_report.py
+.\pcb.cmd python .\tests\selftest.py
+.\pcb.cmd python .\tests\check_3d.py
+.\pcb.cmd python .\tests\check_advanced.py
+.\pcb.cmd python .\tests\check_immunity.py
+.\pcb.cmd python .\tests\check_immunity_report.py
 ```
 
 第三、五条分别依赖上面完整的机箱与抗扰度报告。前四个脚本记录了 10、12、18、23 个数值或边界检查项，合计 63 项。第五个脚本另查文件关联、输入摘要、正负极性、实际脉冲覆盖和报告中的预期超限。各组精简记录见[回归基准](reference-results.json)。不同机器上的浮点值可能略有差异，判定以各测试脚本的容差和条件为准。

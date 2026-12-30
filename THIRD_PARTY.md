@@ -16,4 +16,9 @@
 
 ## 外部软件
 
-KiCad、Codex、Node.js、KiCad MCP 服务、布线器、Python 包、仿真器及字体需由使用者按适用许可另行取得。版本与可选工具路径见[环境说明](docs/setup.md)。本仓库没有附带这些软件的二进制文件、模型权重或 IEC 标准全文。
+本仓库和正式版 ZIP 只分发工作流、安装源码、配置及示例。用户运行安装器时，按[锁文件](installer/dependencies.lock.json)从各上游获取软件，具体版本和调用方式见[安装说明](docs/setup.md)。上游软件、字体及后续下载的依赖保留各自的许可条款。项目 MIT 许可仅涵盖相应的项目内容。未附带模型权重、登录信息、厂商私有模型或 IEC 标准全文。
+
+- [OpenAI Codex](https://github.com/openai/codex)、[KiCad](https://www.kicad.org/download/windows/)、[Python](https://www.python.org/downloads/release/python-31411/)、[Node.js](https://nodejs.org/dist/v24.24.0/)、[KiCad MCP](https://github.com/mixelpixx/KiCAD-MCP-Server/releases/tag/v2.10.0)。Python 包的版本、来源和摘要逐项列在锁文件中。MCP 的 Node 包使用该版本上游的 `package-lock.json`。
+- [FastRoute](https://github.com/parisxmas/fastroute/releases/tag/v0.2.0)、[Freerouting](https://github.com/freerouting/freerouting/releases/tag/v2.6.0)、[Eclipse Temurin JRE](https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2)。
+- [ngspice](https://ngspice.sourceforge.io/)、[7-Zip](https://www.7-zip.org/)、[conda-forge](https://conda-forge.org/)、[openEMS](https://github.com/thliebig/openEMS-Project/releases/tag/v0.0.36)、[FDS 与 Smokeview](https://github.com/firemodels/fds/releases/tag/FDS-6.11.2)。
+- [Noto Sans CJK SC 2.004](https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004) 为中文绘图备用字体，下载时一并保存 [SIL 开放字体许可证](https://github.com/notofonts/noto-cjk/blob/Sans2.004/LICENSE)。

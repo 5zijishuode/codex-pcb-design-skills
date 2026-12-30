@@ -319,7 +319,8 @@ class Solver:
         canvas=Image.new('RGB',(1344,112+H*math.ceil(len(images)/2)),'#edf2f6')
         draw=ImageDraw.Draw(canvas)
         def font(size):
-            return ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',size) if Path('C:/Windows/Fonts/msyh.ttc').is_file() else ImageFont.load_default(size=size)
+            path=os.environ.get('PCB_SKILL_FONT') or 'C:/Windows/Fonts/msyh.ttc'
+            return ImageFont.truetype(path,size) if Path(path).is_file() else ImageFont.load_default(size=size)
         colors=np.array([[210,222,233],[39,117,196],[8,167,155],[246,189,54],[201,43,66]])
         def rgb(t):
             return np.stack([np.interp(t,[0,.08,.25,.55,1],row) for row in colors.T],axis=-1).astype('uint8')

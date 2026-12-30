@@ -1,5 +1,11 @@
 @echo off
-setlocal
+setlocal DisableDelayedExpansion
+if not exist "%~dp0.pcb\runtime.json" goto manual
+if /i "%~1"=="--advanced" "%~dp0pcb.cmd" sim --config "%~dp0examples\demo\advanced.json" --open
+if /i "%~1"=="--test" "%~dp0pcb.cmd" sim --demo
+if "%~1"=="" "%~dp0pcb.cmd" sim --demo --open
+"%~dp0pcb.cmd" sim --config "%~f1" --open
+:manual
 if not defined KICAD_PYTHON set "KICAD_PYTHON=%ProgramFiles%\KiCad\10.0\bin\python.exe"
 if not exist "%KICAD_PYTHON%" (
   echo Please set KICAD_PYTHON. See docs\setup.md.
