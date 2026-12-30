@@ -1,5 +1,7 @@
 # Windows 一键安装与使用
 
+Languages: [English](setup.en.md) | **[简体中文](setup.md)**　·　[项目首页](../README.md)
+
 适用于 Windows 10/11 x64、本地 NTFS 目录和 Windows PowerShell 5.1。首次从空环境安装约下载 1.9 GB，含第三方程序、Python 包、MCP 构建缓存及 KiCad 模型库，建议预留 12 GB。已有兼容工具会降低下载量。系统没有 Python、Node.js、Java、Git 或 winget 也能开始安装。
 
 ## 选一个入口

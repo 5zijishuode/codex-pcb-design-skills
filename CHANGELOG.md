@@ -1,5 +1,7 @@
 # 更新记录
 
+Languages: [English](CHANGELOG.en.md) | **[简体中文](CHANGELOG.md)**　·　[项目首页](README.md)
+
 ## [v1.0.0](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.0.0) · 2026-12-30
 
 首个正式版，面向 Windows x64 和 KiCad 10。开发环境使用 Codex 与 GPT-6.3 Astra（`gpt-6.3-astra`）。

@@ -1,5 +1,7 @@
 # Codex PCB 设计与验证工具集
 
+Languages: [English](README.en.md) | **[简体中文](README.md)**
+
 **[下载 v1.0.0 正式版](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.0.0)**　·　[Windows 单文件安装器](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Install-Codex-PCB-v1.0.0.cmd)　·　[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Codex-PCB-v1.0.0-windows-x64.zip)　·　[更新记录](CHANGELOG.md)
 
 用中文把硬件需求交给 Codex，围绕 **KiCad 10** 完成原理图、PCB 布局布线、工程审查、仿真与制造资料准备。8 个技能共用一个入口 `$pcb-design-workflow`，可以从零设计，也可以接手已有工程的某一步。

@@ -1,5 +1,7 @@
 # 来源与授权
 
+Languages: [English](THIRD_PARTY.en.md) | **[简体中文](THIRD_PARTY.md)**　·　[项目首页](README.md)
+
 [项目许可](LICENSE)为 MIT。保留相应版权声明和许可文本。下列第三方分发包、工具、商标及用户输入模型仍适用各自条件。
 
 ## 基础工作流

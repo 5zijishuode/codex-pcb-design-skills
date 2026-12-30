@@ -1,5 +1,7 @@
 # 验证记录与复现
 
+Languages: [English](validation.en.md) | **[简体中文](validation.md)**　·　[项目首页](../README.md)
+
 发布前在 Windows x64、KiCad 10.0.8 的本地环境中执行。以下均为合成样板或独立电路。工具和路径见[环境说明](setup.md)，示例启动命令从仓库根目录运行。
 
 ## v1.0.0 安装验证
