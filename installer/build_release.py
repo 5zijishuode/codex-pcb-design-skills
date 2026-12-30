@@ -31,7 +31,9 @@ def build(tag, dest):
             raise ValueError("Archive verification failed")
         entries = [n[len(name)+1:] for n in z.namelist() if not n.endswith("/")]
         if (sum(n.endswith("/SKILL.md") for n in entries) != 8 or
-                not {"setup.cmd", "install.ps1", "一键安装.cmd", "installer/dependencies.lock.json"}.issubset(entries) or
+                sum(n.endswith("/instructions.en.md") for n in entries) != 8 or
+                not {"installer/language.py", "skills/pcb-design-workflow/scripts/sim/english.json",
+                     "skills/pcb-design-workflow/scripts/sim/bilingual.py", "setup.cmd", "install.ps1", "一键安装.cmd", "installer/dependencies.lock.json"}.issubset(entries) or
                 any(n.startswith((".pcb/", "tools/", "reports/", "projects/", ".codex/", ".agents/")) or
                     n.lower().endswith((".exe", ".dll", ".whl", ".jar", ".log", ".pem", ".key")) for n in entries)):
             raise ValueError("Unexpected release contents")
@@ -47,5 +49,5 @@ def build(tag, dest):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        raise SystemExit("python installer/build_release.py v1.0.0 OUTPUT_DIRECTORY")
+        raise SystemExit("python installer/build_release.py v1.1.0 OUTPUT_DIRECTORY")
     build(sys.argv[1], Path(sys.argv[2]).resolve())

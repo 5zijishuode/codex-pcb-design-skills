@@ -1,7 +1,13 @@
 ---
 name: kicad-mcp
-description: 读取、建立和修改 KiCad 工程，检查 MCP、布线和仿真环境，保存后回读比对。
+description: 读取、建立和修改 KiCad 工程，检查 MCP、布线和仿真环境，保存后回读比对。 Read, edit and reopen KiCad projects.
 ---
+
+[English](instructions.en.md) | [简体中文](SKILL.md)
+
+**Language / 语言**　Honor the user's explicit language, then the language of their task. For a language-neutral request or the bilingual starter, use `PCB_SKILL_LANG` or the Windows UI language (Chinese → zh, otherwise en). Read [English operating instructions](instructions.en.md) for English tasks. Apply the same detailed constraints below, including linked technical references, in either language. Use the selected language for explanations, findings and deliverables. Pass `--lang en` or `--lang zh` to `pcb.cmd sim`. Keep identifiers, paths, units and raw evidence unchanged.
+
+优先按用户指定语言，其次按任务语言作答。只有技能名或双语预设时依次参考 `PCB_SKILL_LANG` 和系统界面语言。中文环境用简体中文，其他环境用英文。以下中文规则及专项资料对两种语言同样生效，资料中的中文交付要求随本次语言选择调整。仿真时传入相应的 `--lang` 参数。
 
 # KiCad 工具与读写约束
 
@@ -38,7 +44,7 @@ description: 读取、建立和修改 KiCad 工程，检查 MCP、布线和仿�
 
 ## 专项仿真与模型核对
 
-**抗扰度代办**　检查可选工具目录与宿主 Python，瞬态及传导调用 ngspice 并用 spicelib 读取原始波形，辐射抗扰使用 openEMS。只用可信模型。遇到问题先查 solver.log、error.log、输入文件哈希和求解状态。环境自检与用户工程分开。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，交付中文结果，不要求用户配置工具。
+**抗扰度代办**　检查可选工具目录与宿主 Python，瞬态及传导调用 ngspice 并用 spicelib 读取原始波形，辐射抗扰使用 openEMS。只用可信模型。遇到问题先查 solver.log、error.log、输入文件哈希和求解状态。环境自检与用户工程分开。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，按所选语言交付结果，不要求用户配置工具。
 
 **机箱与电磁兼容**　核对 tools/FDS/firemodels 下 FDS6/bin/fds_openmp.exe、bin/mpi 和 SMV6/smokeview.exe。用 KiCad Python 启动 run.py，仅在子进程设置 MPI 与 OpenMP 路径。保留 openEMS 独立 Python 绑定，检查 solver.log、solve.log 与入射波。复测先跑 advanced.json，再运行 tests/check_advanced.py。 参见[仿真输入与验收说明](../pcb-design-workflow/references/enclosure-emc-zh.md)。
 

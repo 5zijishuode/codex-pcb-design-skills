@@ -7,19 +7,20 @@ set "PCB_ARCHIVE=%PCB_RELEASE%-windows-x64.zip"
 set "PCB_URL=https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/@TAG@/%PCB_ARCHIVE%"
 set "PCB_SHA=@SHA@"
 echo Codex PCB @TAG@ - Windows x64
-echo Install folder: "%PCB_BASE%\%PCB_RELEASE%"
-echo This downloads the verified release, then installs missing tools for this user.
-echo Allow 12 GB free space and an internet connection for a fresh installation.
+if /i "%~1"=="-Language" if /i "%~2"=="zh" set "PCB_SKILL_LANG=zh"
+if /i "%~1"=="-Language" if /i "%~2"=="en" set "PCB_SKILL_LANG=en"
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command ^
   "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue';" ^
   "$base=$env:PCB_BASE; [void][IO.Directory]::CreateDirectory($base);" ^
   "$archive=Join-Path $base $env:PCB_ARCHIVE; $app=Join-Path $base $env:PCB_RELEASE;" ^
+  "function Get-PcbText($en,$zh){if($env:PCB_SKILL_LANG -match '^zh([-_]|$)' -or ((!$env:PCB_SKILL_LANG -or $env:PCB_SKILL_LANG -eq 'auto') -and (Get-UICulture).TwoLetterISOLanguageName -eq 'zh')){return [Uri]::UnescapeDataString($zh)};return $en};" ^
+  "Write-Host (Get-PcbText 'Downloading and verifying the package. Allow 12 GB and internet access on first setup. Folder' '%%E6%%AD%%A3%%E5%%9C%%A8%%E8%%8E%%B7%%E5%%8F%%96%%E5%%B9%%B6%%E9%%AA%%8C%%E8%%AF%%81%%E5%%AE%%89%%E8%%A3%%85%%E5%%8C%%85%%E3%%80%%82%%E9%%A6%%96%%E6%%AC%%A1%%E5%%AE%%89%%E8%%A3%%85%%E9%%9C%%80%%E8%%81%%94%%E7%%BD%%91%%EF%%BC%%8C%%E5%%BB%%BA%%E8%%AE%%AE%%E9%%A2%%84%%E7%%95%%99%%2012%%20GB%%E3%%80%%82%%E6%%9C%%AC%%E5%%9C%%B0%%E7%%9B%%AE%%E5%%BD%%95') $app;" ^
   "function Get-Digest($stream){$sha=[Security.Cryptography.SHA256]::Create();try{return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','')}finally{$stream.Dispose();$sha.Dispose()}};" ^
   "if(!(Test-Path -LiteralPath $archive) -or (Get-Digest ([IO.File]::OpenRead($archive))) -ne $env:PCB_SHA){" ^
   " [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;" ^
   " $tmp=$archive+'.'+[guid]::NewGuid().ToString('N')+'.part';" ^
   " Invoke-WebRequest -UseBasicParsing -Uri $env:PCB_URL -OutFile $tmp -TimeoutSec 180;" ^
-  " if((Get-Digest ([IO.File]::OpenRead($tmp))) -ne $env:PCB_SHA){throw 'Archive SHA-256 mismatch. Stopped.'};" ^
+  " if((Get-Digest ([IO.File]::OpenRead($tmp))) -ne $env:PCB_SHA){throw (Get-PcbText 'Archive SHA-256 mismatch. Stopped.' '%%E5%%AE%%89%%E8%%A3%%85%%E5%%8C%%85%%20SHA-256%%20%%E6%%A0%%A1%%E9%%AA%%8C%%E5%%A4%%B1%%E8%%B4%%A5%%EF%%BC%%8C%%E5%%B7%%B2%%E5%%81%%9C%%E6%%AD%%A2%%E3%%80%%82')};" ^
   " Move-Item -LiteralPath $tmp -Destination $archive -Force };" ^
   "Add-Type -AssemblyName System.IO.Compression.FileSystem;" ^
   "if(!(Test-Path -LiteralPath $app)){" ^
@@ -28,12 +29,12 @@ echo Allow 12 GB free space and an internet connection for a fresh installation.
   " [IO.Directory]::Move((Join-Path $stage $env:PCB_RELEASE),$app);[IO.Directory]::Delete($stage,$false) };" ^
   "$zip=[IO.Compression.ZipFile]::OpenRead($archive);try{foreach($entry in $zip.Entries){" ^
   " if(!$entry.Name){continue}; $path=Join-Path $base $entry.FullName;" ^
-  " if((Get-Digest $entry.Open()) -ne (Get-Digest ([IO.File]::OpenRead($path)))){throw ('Local file changed. Preserved: '+$path)}" ^
+  " if((Get-Digest $entry.Open()) -ne (Get-Digest ([IO.File]::OpenRead($path)))){throw ((Get-PcbText 'Local file changed. Preserved: ' '%%E4%%BF%%9D%%E7%%95%%99%%E5%%B7%%B2%%E4%%BF%%AE%%E6%%94%%B9%%E7%%9A%%84%%E6%%9C%%AC%%E5%%9C%%B0%%E6%%96%%87%%E4%%BB%%B6%%20')+$path)}" ^
   "}}finally{$zip.Dispose()}"
 if errorlevel 1 goto failed
 "%PCB_BASE%\%PCB_RELEASE%\setup.cmd" %*
 exit /b %errorlevel%
 :failed
-echo Setup stopped. Check the error above or download the ZIP from the GitHub release page.
+echo GitHub Releases - ZIP / docs\setup.md / docs\setup.en.md
 if "%~1"=="" pause
 exit /b 1

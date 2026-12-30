@@ -114,8 +114,8 @@ def run(c,base,out):
     T=as_grid(target)+ambient
     T[:,~keep]=np.nan
     maps=[];image=Image.new('RGB',(1140,90+math.ceil(N/2)*385),'#eef4f7')
-    draw=ImageDraw.Draw(image);peak=float(np.nanmax(T))
-    draw.text((25,18),'稳态板温  /  °C     '+f'环境 {ambient:.1f}     最低 {np.nanmin(T):.2f}     最高 {peak:.2f}',font=font(27),fill='#123847')
+    draw=ImageDraw.Draw(image);captions=PlotLabels(image);peak=float(np.nanmax(T))
+    captions.text((25,18),'稳态板温  /  °C     '+f'环境 {ambient:.1f}     最低 {np.nanmin(T):.2f}     最高 {peak:.2f}',font=font(27),fill='#123847')
     lo=float(np.nanmin(T))
     for j,label in enumerate(s.names):
         y,x=np.unravel_index(np.nanargmax(T[j]),(nr,nc))
@@ -125,10 +125,10 @@ def run(c,base,out):
         rgb[~keep]=255;tile=Image.fromarray(rgb)
         scale=min(530/nc,305/nr);tile=tile.resize((max(1,int(nc*scale)),max(1,int(nr*scale))),Image.Resampling.NEAREST)
         xx=20+(j%2)*565;yy=86+(j//2)*385
-        draw.text((xx,yy),f'{label}    最高 {T[j,y,x]:.2f} °C',font=font(20),fill='#193d50')
+        captions.text((xx,yy),f'{label}    最高 {T[j,y,x]:.2f} °C',font=font(20),fill='#193d50')
         image.paste(tile,(xx,yy+38))
         np.savetxt(out/f'layer-{j+1:02d}.csv',T[j],fmt='%.6f',delimiter=',')
-    image.save(out/'temperature.png')
+    captions.save(out/'temperature.png')
     return dict(peak_board_C=peak,rise_C=peak-ambient,ambient_C=ambient,hotspots=maps,
                 thermal_cell_mm=r*m,upper_left_mm=[s.ox,s.oy],stackup=s.source,heat_balance_W=residual,
                 total_W=float(P.sum()),convection_W=float(target@sink),external_W=float(external.sum()),

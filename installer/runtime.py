@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 
+from language import msg
 from packages import ASSETS, HERE, ROOT, run, sha
 
 FAST_SHA = "9aa21b3110e36abf5f892118d3e97871cbfdd41aedb4f000e0ed1f53d7e9ea08"
@@ -63,11 +64,11 @@ def check_links(state):
     bad = []
     for name in SKILLS:
         link = Path(state["skills"]) / name
-        if not link.is_junction() or not (link / "SKILL.md").is_file() or \
+        if not link.is_junction() or not (link / "SKILL.md").is_file() or\
                 link.resolve() != (ROOT / "skills" / name).resolve():
             bad.append(name)
     if bad:
-        raise ValueError("技能注册不完整 " + ", ".join(bad))
+        raise ValueError(msg("技能注册不完整 ", "Incomplete skill registration ") + ", ".join(bad))
     return "8/8"
 
 
@@ -83,25 +84,25 @@ def doctor(state, *, links=True, review=False):
     def probe(name, test):
         try:
             result = test()
-            require(result, f"{name} 检查没有返回结果")
+            require(result, msg(f"{name} 检查没有返回结果", f"{name} check returned no result"))
             items.append({"name": name, "ok": True, "result": str(result)})
             print(f"  [OK] {name}    {result}", flush=True)
         except Exception as e:
             items.append({"name": name, "ok": False, "result": str(e)})
-            print(f"  [失败] {name}    {e}", flush=True)
+            print(msg(f"  [失败] {name}    {e}", f"  [Failed] {name}    {e}"), flush=True)
 
     def python(source, *args, extra=None):
         return run([state["python"], "-B", "-c", source, *args],
                    env={**env, **(extra or {})}, cwd=HERE, timeout=180).splitlines()[-1]
 
     if links:
-        probe("技能目录", lambda: check_links(state))
+        probe(msg("技能目录", "Skill directory"), lambda: check_links(state))
     probe("Codex CLI", lambda: run([state["codex"], "--version"], env=clean_env()))
     probe("KiCad CLI", lambda: valid_kicad(Path(state["bin"])) and run([env["KICAD_CLI"], "version"], env=env))
-    probe("pcbnew、图形与原理图", lambda: python(
+    probe(msg("pcbnew、图形与原理图", "pcbnew, graphics and schematics"), lambda: python(
         "import pcbnew,sexpdata,numpy,PIL,shapely,pymupdf,cairosvg,kipy,skip; "
         "print(pcbnew.GetBuildVersion(), 'NumPy',numpy.__version__,'Shapely',shapely.__version__)"))
-    probe("中文报告字体", lambda: python(
+    probe(msg("中文报告字体", "Chinese font for reports"), lambda: python(
         "import os; from PIL import ImageFont; print(ImageFont.truetype(os.environ['PCB_SKILL_FONT'],16).getname()[0])"))
     probe("SciPy / PyAMG", lambda: python(
         "import sys; sys.path.insert(0,sys.argv[1]); import scipy,pyamg; print(scipy.__version__,pyamg.__version__)",
@@ -113,7 +114,7 @@ def doctor(state, *, links=True, review=False):
     probe("KiCad MCP", lambda: run([state["node"], HERE / "probe-mcp.mjs", *(["--start"] if review else [])],
           env=env, timeout=150).splitlines()[-1])
     if state["profile"] == "full":
-        probe("信号完整性、热流体、抗扰度", lambda: python(
+        probe(msg("信号完整性、热流体、抗扰度", "Signal integrity, thermal flow and immunity"), lambda: python(
             "import sys; sys.path.insert(0,sys.argv[1]); import common,signal_si,cfd3d,immunity; "
             "from PIL import ImageFont; common.font(16); print('scikit-rf / lbmpy / spicelib')", SCRIPTS / "sim"))
         probe("ngspice", lambda: "ngspice-41" in run([tools / "ngspice/Library/bin/ngspice_con.exe", "--version"],
@@ -128,12 +129,12 @@ def doctor(state, *, links=True, review=False):
             banner = run([em / "openEMS.exe"], check=False, env=env)
             return "version v0.0.36" in banner and "Usage: openEMS" in banner and "0.0.36"
         probe("openEMS", em_version)
-        probe("独立电磁环境", lambda: python(
+        probe(msg("独立电磁环境", "Isolated EM environment"), lambda: python(
             "import sys; sys.path.insert(0,sys.argv[1]); import h5py,numpy,scipy; "
             "from CSXCAD import ContinuousStructure; from openEMS import openEMS; "
             "print('NumPy',numpy.__version__,'SciPy',scipy.__version__)", em / "py",
             extra={"OPENEMS_INSTALL_PATH": str(em)}))
     if review:
-        probe("六层板 DRC 和引脚复核", lambda: run([state["python"], ROOT / "tests/check_review.py"],
+        probe(msg("六层板 DRC 和引脚复核", "Six-layer DRC and pin checks"), lambda: run([state["python"], ROOT / "tests/check_review.py"],
               env=env, timeout=600).splitlines()[-1])
     return {"ok": all(item["ok"] for item in items), "profile": state["profile"], "checks": items}

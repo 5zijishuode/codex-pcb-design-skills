@@ -4,6 +4,10 @@ Languages: [English](validation.en.md) | **[简体中文](validation.md)**　·�
 
 发布前在 Windows x64、KiCad 10.0.8 的本地环境中执行。以下均为合成样板或独立电路。工具和路径见[环境说明](setup.md)，示例启动命令从仓库根目录运行。
 
+## v1.1.0 双语验证
+
+执行下方三组完整示例后，运行 `.\pcb.cmd python .\tests\check_languages.py`。检查语言选择、HTML 转义、两种语言的表格数值、图表和文件链接，覆盖 16 个任务。`report.html` 为所选语言，`report.zh.html` 与 `report.en.html` 可离线互切。抗扰度回归同时检查两种语言下浪涌正负极性的预期超限。
+
 ## v1.0.0 安装验证
 
 - 在 Windows x64 的独立目录测试，强制忽略系统已装工具，使用带中文及空格的路径，验证 KiCad 10.0.8、Python 环境、双布线器、MCP 后端与求解器。另测保留已有 KiCad 和 Node 的 Core 安装、缓存离线安装与重复运行。

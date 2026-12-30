@@ -134,13 +134,13 @@ def run(c,base,out):
     notes.append('铜为理想导体薄片，端口、网格收敛与远场边界需复核。未计算 S 参数。')
     # Layer gallery, same physical scale for every panel
     x0,y0,x1,y1=outline.bounds;sc=min(530/(x1-x0),280/(y1-y0))
-    im=Image.new('RGB',(1200,356*((N+1)//2)),'#f3f6f9');dr=ImageDraw.Draw(im)
+    im=Image.new('RGB',(1200,356*((N+1)//2)),'#f3f6f9');dr=ImageDraw.Draw(im);captions=PlotLabels(im)
     for j,layer in enumerate(model['layers']):
         a=600*(j%2)+32;v=356*(j//2)+14
-        dr.text((a,v),f'{labels[j]}   /   z = {z[j]:.4g} mm     ·     {len(layer)} 个网络组',font=font(22),fill='#17364a')
+        captions.text((a,v),f'{labels[j]}   /   z = {z[j]:.4g} mm     ·     {len(layer)} 个网络组',font=font(22),fill='#17364a')
         def draw(r,color):dr.polygon([(a+(x-x0)*sc,v+44+(y1-y)*sc) for x,y in r],fill=color)
         for r in mask:draw(r,'#183e49')
         for item in layer:
             for r in item['polygons']:draw(r,'#ffc16b')
-    im.save(out/'layers.png')
+    captions.save(out/'layers.png')
     return dict(solver=solver,layers=counts,holes=len(holes),mesh=grid,ports=len(model['ports']),warnings=notes,board_area_mm2=outline.area,stackup=source)

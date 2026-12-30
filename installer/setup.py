@@ -15,6 +15,7 @@ import tarfile
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from language import msg
 from packages import (ASSETS, WHEELS, ROOT, STATE, Cache, MARK, checked_name, conda, installed, run, sha,
                       stage, unzip, write_json)
 from runtime import clean_env, doctor, valid_kicad, FAST_SHA, PROFILES
@@ -66,7 +67,7 @@ def first_matching(candidates, predicate):
             if predicate(path):
                 return path
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
-            print(f"  跳过不可用的 {path}  {str(error)[:180]}")
+            print(msg(f"  跳过不可用的 {path}  {str(error)[:180]}", f"  Skipping unavailable {path}  {str(error)[:180]}"))
     return None
 
 
@@ -79,18 +80,18 @@ class Setup:
         tools = args.tools or self.old.get("tools") or os.getenv("PCB_SKILL_TOOLS") or ROOT / "tools"
         self.tools = Path(tools).expanduser().resolve()
         if self.tools in (ROOT, STATE, ROOT / "skills", ROOT / "installer", self.cache.folder):
-            raise ValueError("请选择独立的工具目录")
+            raise ValueError(msg("请选择独立的工具目录", "Choose a separate tool folder"))
         self.tools.mkdir(parents=True, exist_ok=True)
         self.full = args.profile == "full"
-        self.state = {"version": "1.0.0", "profile": args.profile, "tools": str(self.tools),
+        self.state = {"version": "1.1.0", "profile": args.profile, "tools": str(self.tools),
                       "skills": str(args.skills.resolve())}
         self.repair = None
         if args.repair:
             target = self.tools / args.repair
             if not (target / MARK).is_file():
-                raise ValueError(f"只能重建安装器管理的组件，保留原目录 {target}")
+                raise ValueError(msg(f"只能重建安装器管理的组件，保留原目录 {target}", f"Only managed components can be repaired. Preserved {target}"))
             if not self.full and args.repair in {"rf", "cfd", "immunity", "openEMS", "FDS", "ngspice"}:
-                raise ValueError("修复仿真组件需要 Full 模式")
+                raise ValueError(msg("修复仿真组件需要 Full 模式", "Simulation repairs require the Full profile"))
             self.repair = target
         self.env = clean_env()
         os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
@@ -106,14 +107,14 @@ class Setup:
         dest = self.tools / folder
         identity = {"assets": [ASSETS[k] for k in keys], "extra": extra}
         if dest != self.repair and installed(dest, identity, required):
-            print(f"  已有 {folder}")
+            print(msg(f"  已有 {folder}", f"  Reusing {folder}"))
             return dest
         with stage(dest, identity) as new:
-            print(f"  正在安装 {folder}")
+            print(msg(f"  正在安装 {folder}", f"  Installing {folder}"))
             build(new, *[self.cache.fetch(k) for k in keys])
             missing = [n for n in required if not (new / n).is_file()]
             if missing:
-                raise RuntimeError(f"{folder} 缺少 {missing[0]}")
+                raise RuntimeError(msg(f"{folder} 缺少 {missing[0]}", f"{folder} missing {missing[0]}"))
         return dest
 
     def pick(self, folder, candidates, predicate):
@@ -147,24 +148,24 @@ class Setup:
         candidates.append(self.tools / "codex" / exe)
         path = self.pick("codex", candidates, lambda p: "codex-cli " in run([p, "--version"], env=self.env))
         if not path:
-            print("  未找到可用的 Codex CLI，正在安装本地副本。登录由用户完成。")
+            print(msg("  未找到可用的 Codex CLI，正在安装本地副本。登录由用户完成。", "  Installing a local Codex CLI. Sign in yourself when prompted."))
             path = self.package("codex", ["codex"], [exe], unpack) / exe
         self.state["codex"] = str(path)
 
     def kicad(self):
-        print("[1/5] 检查 KiCad 10、命令行和 pcbnew")
+        print(msg("[1/5] 检查 KiCad 10、命令行和 pcbnew", "[1/5] Checking KiCad 10, CLI and pcbnew"))
         candidates = [self.tools / "kicad/bin"]
         if not self.opts.isolated:
             candidates.extend([self.old.get("bin"), *system_kicad()])
         path = self.pick("kicad", candidates, valid_kicad)
         if not path:
-            print("  未发现兼容版本，正在部署 KiCad 10.0.8 及原理图、封装、三维模型库")
+            print(msg("  未发现兼容版本，正在部署 KiCad 10.0.8 及原理图、封装、三维模型库", "  Installing KiCad 10.0.8 with symbols, footprints and 3D models"))
             path = self.package("kicad", ["kicad"], ["bin/python.exe", "bin/kicad-cli.exe",
                                 "share/kicad/symbols/Device.kicad_sym", "share/kicad/schemas/api.v1.schema.json"],
                                 lambda new, src: self.nsis(new, src, r"bin\*", r"etc\*", r"lib\*",
                                                            r"share\*", "COPYRIGHT.txt")) / "bin"
             if not valid_kicad(path):
-                raise RuntimeError("KiCad 命令行或 pcbnew 不可用")
+                raise RuntimeError(msg("KiCad 命令行或 pcbnew 不可用", "KiCad CLI or pcbnew unavailable"))
         print(f"  KiCad  {path}")
         self.bin = path
         self.state["bin"] = str(path)
@@ -181,7 +182,7 @@ class Setup:
              "--target", dest, *files, *extra], env=self.env, timeout=1200)
 
     def core(self):
-        print("[2/5] 配置独立 KiCad Python、几何、渲染和多层供电计算")
+        print(msg("[2/5] 配置独立 KiCad Python、几何、渲染和多层供电计算", "[2/5] Setting up KiCad Python, geometry, rendering and multilayer power tools"))
         def make_venv(new):
             run([self.bin / "python.exe", "-I", "-B", "-m", "venv", "--without-pip",
                  "--system-site-packages", new], env=self.env)
@@ -208,7 +209,7 @@ class Setup:
         self.state["font"] = str(font)
 
     def routers(self):
-        print("[3/5] 检查 FastRoute、Freerouting 和 Java 25")
+        print(msg("[3/5] 检查 FastRoute、Freerouting 和 Java 25", "[3/5] Checking FastRoute, Freerouting and Java 25"))
         fast = self.pick("fastroute-0.2.0", [self.tools / "fastroute-0.2.0/fastroute.exe",
                                *self.external("fast", os.getenv("FASTROUTE_EXE"), shutil.which("fastroute.exe"))],
                               lambda p: sha(p) == FAST_SHA)
@@ -232,7 +233,7 @@ class Setup:
         self.state.update(fast=str(fast), java=str(java), jar=str(jar))
 
     def mcp(self):
-        print("[4/5] 检查 Node.js 和 KiCad MCP")
+        print(msg("[4/5] 检查 Node.js 和 KiCad MCP", "[4/5] Checking Node.js and KiCad MCP"))
         npm = "node_modules/npm/bin/npm-cli.js"
         def valid_node(exe):
             version = run([exe, "--version"], env=self.env)
@@ -249,12 +250,12 @@ class Setup:
             for key, item in lock["packages"].items():
                 if key and (not item.get("resolved", "").startswith("https://registry.npmjs.org/") or
                             not item.get("integrity", "").startswith("sha512-")):
-                    raise ValueError("拒绝无 npm 来源或完整性信息的包 " + key)
+                    raise ValueError(msg("拒绝无 npm 来源或完整性信息的包 ", "Rejected npm package with missing source or integrity data ") + key)
             env = {k: v for k, v in self.env.items() if not k.lower().startswith("npm_config_")}
             env.update(PATH=str(node.parent) + os.pathsep + env["PATH"],
                        NPM_CONFIG_USERCONFIG=str(new / "empty.npmrc"),
                        NPM_CONFIG_GLOBALCONFIG=str(new / "global.npmrc"))
-            print("  依据上游锁文件安装 npm 依赖并编译 MCP，已禁用安装脚本")
+            print(msg("  依据上游锁文件安装 npm 依赖并编译 MCP，已禁用安装脚本", "  Installing locked npm dependencies and building MCP with lifecycle scripts disabled"))
             run([node, node.parent / npm, "ci", "--ignore-scripts", "--no-audit", "--no-fund",
                  "--offline" if self.opts.offline else "--prefer-offline", "--cache", self.cache.folder / "npm",
                  "--registry=https://registry.npmjs.org/", "--fetch-retries=2"],
@@ -272,7 +273,7 @@ class Setup:
         self.state["server"] = str(server)
 
     def simulation(self):
-        print("[5/5] 配置电路、信号完整性、热流体、三维电磁和抗扰度分析")
+        print(msg("[5/5] 配置电路、信号完整性、热流体、三维电磁和抗扰度分析", "[5/5] Configuring circuits, signal integrity, thermal flow, 3D EM and immunity tools"))
         for group, required in [
             ("rf", ["skrf/__init__.py", "pandas/__init__.py"]),
             ("immunity", ["spicelib/__init__.py", "matplotlib/__init__.py"]),
@@ -294,14 +295,14 @@ class Setup:
             unzip(file, new, strip=True)
             bindings = list((new / "python").glob("*-cp311-cp311-win_amd64.whl"))
             if len(bindings) != 2:
-                raise ValueError("找不到两套 CPython 3.11 电磁绑定")
+                raise ValueError(msg("找不到两套 CPython 3.11 电磁绑定", "Expected two CPython 3.11 EM bindings"))
             self.wheels("openEMS/py", new / "py", extra=bindings)
         self.package("openEMS", ["openems"], ["openEMS.exe", "py/openEMS/__init__.py",
                      "py/CSXCAD/__init__.py", "py/h5py/__init__.py"], em, extra=WHEELS["openEMS/py"])
 
     def install(self):
-        print(f"工具目录  {self.tools}")
-        print(f"下载缓存  {self.cache.folder}")
+        print(msg(f"工具目录  {self.tools}", f"Tools  {self.tools}"))
+        print(msg(f"下载缓存  {self.cache.folder}", f"Download cache  {self.cache.folder}"))
         if self.opts.repair == "7zip":
             self.package("7zip", ["7zip"], ["bin/7z.exe", "bin/7z.dll"], lambda out, data: conda(data, out))
         self.codex()
@@ -313,12 +314,12 @@ class Setup:
         if self.full:
             self.simulation()
         else:
-            print("[5/5] Core 模式，略过专项仿真")
-        print("运行自检和六层示例板回归测试")
+            print(msg("[5/5] Core 模式，略过专项仿真", "[5/5] Core profile selected. Skipping simulation tools"))
+        print(msg("运行自检和六层示例板回归测试", "Running self-checks and the six-layer regression test"))
         result = doctor(self.state, links=False, review=True)
         write_json(STATE / "health.json", result)
         if not result["ok"]:
-            raise RuntimeError("至少一项检查失败。请查看 .pcb/health.json，处理后再次运行安装。")
+            raise RuntimeError(msg("至少一项检查失败。请查看 .pcb/health.json，处理后再次运行安装。", "Checks failed. Review .pcb/health.json, correct the issue and rerun setup."))
         write_json(STATE / "runtime.json", self.state)
 
 
@@ -349,13 +350,13 @@ def main():
     p.add_argument("--isolated", action="store_true")
     args = p.parse_args()
     STATE.mkdir(exist_ok=True)
-    with (STATE / "install.log").open("a", encoding="utf-8") as log, \
+    with (STATE / "install.log").open("a", encoding="utf-8") as log,\
             contextlib.redirect_stdout(Tee(sys.stdout, log)):
-        print(f"\n{time.strftime('%Y-%m-%d %H:%M:%S')}  Codex PCB 1.0.0  {args.profile}")
+        print(f"\n{time.strftime('%Y-%m-%d %H:%M:%S')}  Codex PCB 1.1.0  {args.profile}")
         try:
             Setup(args).install()
         except (Exception, KeyboardInterrupt) as e:
-            print(f"[未完成] {type(e).__name__}  {e}")
+            print(msg(f"[未完成] {type(e).__name__}  {e}", f"[Incomplete] {type(e).__name__}  {e}"))
             return 1
     return 0
 

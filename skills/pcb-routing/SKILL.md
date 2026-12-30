@@ -1,7 +1,13 @@
 ---
 name: pcb-routing
-description: 完成多层 PCB 布线与实铜回填，复核参考面、回流、串扰、宽带 S 参数和阻抗约束。
+description: 完成多层 PCB 布线与实铜回填，复核参考面、回流、串扰、宽带 S 参数和阻抗约束。 Route layers and check impedance and returns.
 ---
+
+[English](instructions.en.md) | [简体中文](SKILL.md)
+
+**Language / 语言**　Honor the user's explicit language, then the language of their task. For a language-neutral request or the bilingual starter, use `PCB_SKILL_LANG` or the Windows UI language (Chinese → zh, otherwise en). Read [English operating instructions](instructions.en.md) for English tasks. Apply the same detailed constraints below, including linked technical references, in either language. Use the selected language for explanations, findings and deliverables. Pass `--lang en` or `--lang zh` to `pcb.cmd sim`. Keep identifiers, paths, units and raw evidence unchanged.
+
+优先按用户指定语言，其次按任务语言作答。只有技能名或双语预设时依次参考 `PCB_SKILL_LANG` 和系统界面语言。中文环境用简体中文，其他环境用英文。以下中文规则及专项资料对两种语言同样生效，资料中的中文交付要求随本次语言选择调整。仿真时传入相应的 `--lang` 参数。
 
 # 布线、参考面和实铜
 
@@ -47,7 +53,7 @@ $S = Join-Path $env:PCB_SKILL_ROOT 'skills'
 
 ## 专项仿真与模型核对
 
-**抗扰度代办**　校验参考面、过孔、跨缝与回流连接，分别估计走线及回路寄生量。标出 ESD、EFT、浪涌电流路径以及耦合至复位、时钟或通信线的可能位置。设置辐射抗扰的匹配端口、方向和极化，检查空场与网格。仿真任务不启动自动布线。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，交付中文结果，不要求用户配置工具。
+**抗扰度代办**　校验参考面、过孔、跨缝与回流连接，分别估计走线及回路寄生量。标出 ESD、EFT、浪涌电流路径以及耦合至复位、时钟或通信线的可能位置。设置辐射抗扰的匹配端口、方向和极化，检查空场与网格。仿真任务不启动自动布线。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，按所选语言交付结果，不要求用户配置工具。
 
 **机箱与电磁兼容**　完成重填和 DRC 后校核过孔、差分极性、跨分割和参考地。用 sparams 逐端口激励并回读 pcb.sNp。核对互易性、最大奇异值、频带接缝和参考阻抗。按真实端口顺序将二端口或四端口结果交给 si。用 emc 对同一几何的指定功率频点分析，明确线缆与外壳缺失。 参见[仿真输入与验收说明](../pcb-design-workflow/references/enclosure-emc-zh.md)。
 

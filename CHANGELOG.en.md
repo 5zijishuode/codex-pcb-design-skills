@@ -2,6 +2,12 @@
 
 Languages: **[English](CHANGELOG.en.md)** | [简体中文](CHANGELOG.md)　·　[Project home](README.en.md)
 
+## [v1.1.0](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.0) · 2026-12-30
+
+- All eight skills have bilingual descriptions, menu labels and operating instructions. Existing invocation names stay the same.
+- The Windows installer and diagnostics detect the interface language. See [language settings and upgrade steps](docs/setup.en.md).
+- All 16 analyses produce English and Simplified Chinese HTML pages with localized charts from one run. Added [bilingual regression checks](docs/validation.en.md). Tool versions and solver limits are unchanged.
+
 ## [v1.0.0](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.0.0) · 2026-12-30
 
 First stable release for Windows x64 and KiCad 10. The development environment used Codex with GPT-6.3 Astra (`gpt-6.3-astra`).

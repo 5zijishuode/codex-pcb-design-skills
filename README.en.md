@@ -2,7 +2,7 @@
 
 Languages: **[English](README.en.md)** | [简体中文](README.md)
 
-**[Release v1.0.0](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.0.0)** · [Windows installer](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Install-Codex-PCB-v1.0.0.cmd) · [Project ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Codex-PCB-v1.0.0-windows-x64.zip) · [Changelog](CHANGELOG.en.md)
+**[Release v1.1.0](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.0)** · [Windows installer](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Install-Codex-PCB-v1.1.0.cmd) · [Project ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Codex-PCB-v1.1.0-windows-x64.zip) · [Changelog](CHANGELOG.en.md)
 
 Describe the board you need or open an existing **KiCad 10** project. With one entry point, `$pcb-design-workflow`, Codex can use eight skills to draw schematics, place and route components, review revisions, run simulations and prepare manufacturing files.
 
@@ -18,8 +18,8 @@ Use Windows 10 or 11 x64. A full installation on a clean machine downloads about
 
 | Installation method | What to do |
 |---|---|
-| Double-click installer | Download [Install-Codex-PCB-v1.0.0.cmd](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Install-Codex-PCB-v1.0.0.cmd), verify it against [SHA256SUMS.txt](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/SHA256SUMS.txt) and double-click it. It installs under `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.0.0`. |
-| Choose a drive or folder | Download the [project ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Codex-PCB-v1.0.0-windows-x64.zip), **extract all files** to a permanent local folder and double-click `setup.cmd` or `一键安装.cmd`. |
+| Double-click installer | Download [Install-Codex-PCB-v1.1.0.cmd](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Install-Codex-PCB-v1.1.0.cmd), verify it against [SHA256SUMS.txt](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/SHA256SUMS.txt) and double-click it. It installs under `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.1.0`. |
+| Choose a drive or folder | Download the [project ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Codex-PCB-v1.1.0-windows-x64.zip), **extract all files** to a permanent local folder and double-click `setup.cmd` or `一键安装.cmd`. |
 | Use a Git checkout | From the repository root at the release tag, run `.\setup.cmd`. For design and review without the optional simulation tools, run `.\setup.cmd -Profile Core`. |
 
 Setup checks for skill name conflicts, configures missing tools and runs a design rule check (DRC) and a pin connectivity test on a sample board. Once you see **Codex Skills 8/8** and **Ready**, start a new Codex conversation. If you use the CLI, drag your project folder onto `启动Codex.cmd` and sign in when prompted.
@@ -43,7 +43,7 @@ report and a list of items that need testing on a prototype.
 
 For a review, ask for a **read-only inspection ranked by risk**. For troubleshooting, describe the symptom, such as a controller resetting when a relay switches. Screenshots support a visual review. Accurate measurements require the source project.
 
-The language links switch documentation pages. The skill instructions and technical references are in Chinese, and some tool messages and generated reports may also be in Chinese. You can ask Codex to explain the results in English.
+The eight skills follow the language of your request. Setup and reports detect your Windows display language. Switch languages at the top of any new HTML report, even offline. [Language settings and upgrades](docs/setup.en.md)
 
 ## What can a clean DRC miss?
 
@@ -59,7 +59,7 @@ In the six-layer example, KiCad found no DRC errors on the original board. The p
 
 | KiCad front view | Six-layer electrothermal example |
 |:---:|:---:|
-| ![Front view of the routing test board](examples/design-review/top.png) | ![Temperature by layer on a separate six-layer power board](docs/images/temperature.png) |
+| ![Front view of the routing test board](examples/design-review/top.png) | ![Temperature by layer on a separate six-layer power board](docs/images/temperature.en.png) |
 
 The two images show different synthetic examples. Set dimensions and limits for your own design.
 
@@ -72,18 +72,18 @@ The two images show different synthetic examples. Set dimensions and limits for 
 
 ## The eight skills
 
-The links below open the Chinese instructions that Codex uses.
+The links below open the English instructions. The same eight skill names work in both languages.
 
 | Skill | Responsibility |
 |---|---|
-| [pcb-design-workflow](skills/pcb-design-workflow/SKILL.md) | Select the steps for new designs, ongoing work, reviews, revisions, simulations or manufacturing deliverables |
-| [kicad-mcp](skills/kicad-mcp/SKILL.md) | Detect tools, read and write projects, handle edit conflicts and reopen saved files for verification |
-| [pcb-schematic](skills/pcb-schematic/SKILL.md) | Select parts, draw schematics, map pins to pads and check netlists |
-| [pcb-placement](skills/pcb-placement/SKILL.md) | Plan functional blocks, mechanical clearances, component positions and heat paths |
-| [pcb-routing](skills/pcb-routing/SKILL.md) | Route multilayer boards, inspect copper and reference planes, handle differential pairs and high-speed channels, and compare autorouter results |
-| [pcb-current-check](skills/pcb-current-check/SKILL.md) | Evaluate supply and return paths, vias, voltage drop, heating, junction temperature and protection margins |
-| [pcb-verify](skills/pcb-verify/SKILL.md) | Run ERC and DRC, check schematic-to-board consistency, compare geometry and assembly data, and review simulation evidence |
-| [pcb-fab-export](skills/pcb-fab-export/SKILL.md) | Generate and verify Gerbers, drill files, BOMs, placement data and the manufacturing package |
+| [pcb-design-workflow](skills/pcb-design-workflow/instructions.en.md) | Select the steps for new designs, ongoing work, reviews, revisions, simulations or manufacturing deliverables |
+| [kicad-mcp](skills/kicad-mcp/instructions.en.md) | Detect tools, read and write projects, handle edit conflicts and reopen saved files for verification |
+| [pcb-schematic](skills/pcb-schematic/instructions.en.md) | Select parts, draw schematics, map pins to pads and check netlists |
+| [pcb-placement](skills/pcb-placement/instructions.en.md) | Plan functional blocks, mechanical clearances, component positions and heat paths |
+| [pcb-routing](skills/pcb-routing/instructions.en.md) | Route multilayer boards, inspect copper and reference planes, handle differential pairs and high-speed channels, and compare autorouter results |
+| [pcb-current-check](skills/pcb-current-check/instructions.en.md) | Evaluate supply and return paths, vias, voltage drop, heating, junction temperature and protection margins |
+| [pcb-verify](skills/pcb-verify/instructions.en.md) | Run ERC and DRC, check schematic-to-board consistency, compare geometry and assembly data, and review simulation evidence |
+| [pcb-fab-export](skills/pcb-fab-export/instructions.en.md) | Generate and verify Gerbers, drill files, BOMs, placement data and the manufacturing package |
 
 ## 16 optional analyses
 

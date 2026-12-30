@@ -138,16 +138,16 @@ def run(c,base,out):
             fp.write(f'SCALARS {label} double 1\nLOOKUP_TABLE default\n');np.savetxt(fp,field.flatten('F'),fmt='%.8g')
         fp.write('VECTORS velocity_m_s double\n');np.savetxt(fp,v.reshape(-1,3,order='F'),fmt='%.7g')
     j=ny//2
-    im=Image.new('RGB',(1200,676),'#f5f8fa');dr=ImageDraw.Draw(im)
+    im=Image.new('RGB',(1200,676),'#f5f8fa');dr=ImageDraw.Draw(im);captions=PlotLabels(im)
     for idx,(name,field,unit) in enumerate([('温度',temp,'°C'),('流速',speed,'m/s')]):
         arr=field[:,j,::-1].T;lo=arr.min();hi=arr.max()
         x=(arr-lo)/max(hi-lo,1e-15)
         rgb=np.stack([np.interp(x,[0,.35,.7,1],col) for col in [[17,12,248,193],[53,164,198,49],[96,170,83,36]]],axis=2).astype('uint8')
         if idx:rgb[mat[:,j,::-1].T!=0]=[55,65,75]
         top=idx*330
-        dr.text((38,top+13),f'风道中心剖面   /   {name}    {lo:.4g} 至 {hi:.4g} {unit}    ·    气流向右    ·    高度方向放大或压缩',font=font(24),fill='#193746')
+        captions.text((38,top+13),f'风道中心剖面   /   {name}    {lo:.4g} 至 {hi:.4g} {unit}    ·    气流向右    ·    高度方向放大或压缩',font=font(24),fill='#193746')
         im.paste(Image.fromarray(rgb).resize((1120,250),Image.Resampling.NEAREST),(40,top+65))
-    im.save(out/'duct.png')
+    captions.save(out/'duct.png')
     dh=2*ny*(nz-b)*h/(ny+nz-b)
     reynolds=float(f[wrap].mean()*dh/nu)
     if reynolds>1500:notes.append('水力直径雷诺数偏高，层流假设需要复核。')

@@ -1,4 +1,4 @@
 interface:
-  display_name: "原理图设计与选型"
-  short_description: "设计原理图和器件选型，核对供电、接口、引脚、封装、电路工作点与保护模型。"
-  default_prompt: "请用 $pcb-schematic 完成原理图设计或审查，逐脚核对并验证电路功能和封装。"
+  display_name: "原理图设计与选型 / Schematic Design"
+  short_description: "原理图 · Select parts and check KiCad schematics pin by pin"
+  default_prompt: "Use $pcb-schematic · Design or review my schematic and verify pin mapping. / 完成原理图设计或审查，逐脚核对并验证电路功能和封装。"

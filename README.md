@@ -2,7 +2,7 @@
 
 Languages: [English](README.en.md) | **[简体中文](README.md)**
 
-**[下载 v1.0.0 正式版](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.0.0)**　·　[Windows 单文件安装器](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Install-Codex-PCB-v1.0.0.cmd)　·　[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Codex-PCB-v1.0.0-windows-x64.zip)　·　[更新记录](CHANGELOG.md)
+**[下载 v1.1.0 正式版](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.0)**　·　[Windows 单文件安装器](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Install-Codex-PCB-v1.1.0.cmd)　·　[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Codex-PCB-v1.1.0-windows-x64.zip)　·　[更新记录](CHANGELOG.md)
 
 用中文把硬件需求交给 Codex，围绕 **KiCad 10** 完成原理图、PCB 布局布线、工程审查、仿真与制造资料准备。8 个技能共用一个入口 `$pcb-design-workflow`，可以从零设计，也可以接手已有工程的某一步。
 
@@ -12,17 +12,19 @@ Languages: [English](README.en.md) | **[简体中文](README.md)**
 
 [安装和依赖](docs/setup.md) · [直接复制口令](docs/prompts.md) · [六层板案例](examples/design-review/案例说明.md) · [仿真与测试记录](docs/validation.md) · [来源与授权](THIRD_PARTY.md)
 
+**中英文自动识别**　8 个技能跟随任务语言。安装和仿真默认检测 Windows 界面语言。新版 HTML 报告顶部可离线切换中英文，无需重算。[语言设置与升级](docs/setup.md)
+
 ## 第一次怎么用
 
 **Windows 10/11 x64，任选一种方式即可。** 首次完整安装需要联网。从空环境起步约下载 1.9 GB，建议预留 12 GB 本地空间。已有兼容工具会优先复用。
 
 | 想怎么装 | 操作 |
 |---|---|
-| 双击安装 | 下载 [Install-Codex-PCB-v1.0.0.cmd](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Install-Codex-PCB-v1.0.0.cmd)，核对[校验值](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/SHA256SUMS.txt)，双击。程序放在 `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.0.0`。 |
-| 指定盘符 | 下载[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.0.0/Codex-PCB-v1.0.0-windows-x64.zip)，**先全部解压**到长期保留的目录，再双击 `一键安装.cmd` 或 `setup.cmd`。 |
+| 双击安装 | 下载 [Install-Codex-PCB-v1.1.0.cmd](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Install-Codex-PCB-v1.1.0.cmd)，核对[校验值](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/SHA256SUMS.txt)，双击。程序放在 `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.1.0`。 |
+| 指定盘符 | 下载[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Codex-PCB-v1.1.0-windows-x64.zip)，**先全部解压**到长期保留的目录，再双击 `一键安装.cmd` 或 `setup.cmd`。 |
 | 已经克隆仓库 | 更新到正式版本后，在仓库根目录运行 `.\setup.cmd`。按需使用 `.\setup.cmd -Profile Core` 只装设计工具。 |
 
-安装器检查同名技能，按需配置 Codex CLI、KiCad 10、Python、Node.js、KiCad MCP、两套布线引擎和仿真工具。自检还会用示例板验证 DRC 和引脚连接。看到 **Codex Skills 8/8** 和 **Ready** 后，新开 Codex 对话。如果电脑上没有桌面应用，可把工程目录拖到 `启动Codex.cmd` 上使用命令行。首次登录由本人完成。
+安装器检查同名技能，按需配置 Codex CLI、KiCad 10、Python、Node.js、KiCad MCP、两套布线引擎和仿真工具。自检还会用示例板验证 DRC 和引脚连接。看到 **Codex Skills 8/8** 和 **安装就绪**（英文为 **Ready**） 后，新开 Codex 对话。如果电脑上没有桌面应用，可把工程目录拖到 `启动Codex.cmd` 上使用命令行。首次登录由本人完成。
 
 > 安装器和 ZIP 都不包含第三方软件。安装时从上游获取锁定版本，工具和下载缓存保存在本地。已有同名技能会在下载工具前提示冲突。不要在首次安装后移动或删除安装目录。遇到网络、权限或版本问题，请查看[安装与排障](docs/setup.md)。
 
@@ -68,14 +70,14 @@ $pcb-design-workflow 请根据当前原理图完成 PCB，保留板框、安装�
 
 | 技能 | 主要任务 |
 |---|---|
-| [pcb-design-workflow](skills/pcb-design-workflow/SKILL.md) | 总入口。判断设计、续画、审查、改版、仿真或生产资料范围 |
-| [kicad-mcp](skills/kicad-mcp/SKILL.md) | 工具检测、项目读写、编辑冲突处理和保存后回读 |
-| [pcb-schematic](skills/pcb-schematic/SKILL.md) | 选型、原理图、引脚与封装映射、网表检查 |
-| [pcb-placement](skills/pcb-placement/SKILL.md) | 机械边界、功能分区、器件布局、热源和散热路径 |
-| [pcb-routing](skills/pcb-routing/SKILL.md) | 多层布线、参考面、实铜、差分、高速通道及自动布线候选 |
-| [pcb-current-check](skills/pcb-current-check/SKILL.md) | 供电和回流、过孔、压降、电热、结温和保护器件余量 |
-| [pcb-verify](skills/pcb-verify/SKILL.md) | ERC、DRC、图板一致性、几何和装配差异、仿真证据 |
-| [pcb-fab-export](skills/pcb-fab-export/SKILL.md) | Gerber、钻孔、BOM、贴片坐标和制造交付复核 |
+| [pcb-design-workflow](skills/pcb-design-workflow/instructions.en.md) | 总入口。判断设计、续画、审查、改版、仿真或生产资料范围 |
+| [kicad-mcp](skills/kicad-mcp/instructions.en.md) | 工具检测、项目读写、编辑冲突处理和保存后回读 |
+| [pcb-schematic](skills/pcb-schematic/instructions.en.md) | 选型、原理图、引脚与封装映射、网表检查 |
+| [pcb-placement](skills/pcb-placement/instructions.en.md) | 机械边界、功能分区、器件布局、热源和散热路径 |
+| [pcb-routing](skills/pcb-routing/instructions.en.md) | 多层布线、参考面、实铜、差分、高速通道及自动布线候选 |
+| [pcb-current-check](skills/pcb-current-check/instructions.en.md) | 供电和回流、过孔、压降、电热、结温和保护器件余量 |
+| [pcb-verify](skills/pcb-verify/instructions.en.md) | ERC、DRC、图板一致性、几何和装配差异、仿真证据 |
+| [pcb-fab-export](skills/pcb-fab-export/instructions.en.md) | Gerber、钻孔、BOM、贴片坐标和制造交付复核 |
 
 ## 16 类可选分析
 

@@ -1,7 +1,13 @@
 ---
 name: pcb-placement
-description: 规划 PCB 分区、接口、去耦和功率环路，检查装配、散热、敏感信号和布线空间。
+description: 规划 PCB 分区、接口、去耦和功率环路，检查装配、散热、敏感信号和布线空间。 Place parts for return paths, cooling and assembly.
 ---
+
+[English](instructions.en.md) | [简体中文](SKILL.md)
+
+**Language / 语言**　Honor the user's explicit language, then the language of their task. For a language-neutral request or the bilingual starter, use `PCB_SKILL_LANG` or the Windows UI language (Chinese → zh, otherwise en). Read [English operating instructions](instructions.en.md) for English tasks. Apply the same detailed constraints below, including linked technical references, in either language. Use the selected language for explanations, findings and deliverables. Pass `--lang en` or `--lang zh` to `pcb.cmd sim`. Keep identifiers, paths, units and raw evidence unchanged.
+
+优先按用户指定语言，其次按任务语言作答。只有技能名或双语预设时依次参考 `PCB_SKILL_LANG` 和系统界面语言。中文环境用简体中文，其他环境用英文。以下中文规则及专项资料对两种语言同样生效，资料中的中文交付要求随本次语言选择调整。仿真时传入相应的 `--lang` 参数。
 
 # 布局与机械约束
 
@@ -40,7 +46,7 @@ description: 规划 PCB 分区、接口、去耦和功率环路，检查装配�
 
 ## 专项仿真与模型核对
 
-**抗扰度代办**　从连接器到 TVS、再到回流端测量路径，分别列出保护前后走线、过孔与敏感节点相对位置。检查屏蔽搭接和回流是否绕过保护器件。用可追溯的寄生参数比较原布局和备选方案。无机箱、线束模型时限定为板级。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，交付中文结果，不要求用户配置工具。
+**抗扰度代办**　从连接器到 TVS、再到回流端测量路径，分别列出保护前后走线、过孔与敏感节点相对位置。检查屏蔽搭接和回流是否绕过保护器件。用可追溯的寄生参数比较原布局和备选方案。无机箱、线束模型时限定为板级。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，按所选语言交付结果，不要求用户配置工具。
 
 **机箱与电磁兼容**　确定机箱原点、重力方向、有效开口、风扇工作点和发热面。将板卡、散热片、梁和导风板拆成互不穿透的块体，记录简化掉的缝隙和倾斜面。逐网格核对风道、回流区和测点。保持几何及热载荷一致比较风扇开关，区分空气温度、表面温度、板温与结温。 参见[仿真输入与验收说明](../pcb-design-workflow/references/enclosure-emc-zh.md)。
 

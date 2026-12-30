@@ -1,4 +1,4 @@
 interface:
-  display_name: "供电、载流与热设计"
-  short_description: "按负载设计电源与回流通道，复核多层载流、压降、温升、芯片结温和保护器件余量。"
-  default_prompt: "请用 $pcb-current-check 核算供电和回流余量，指出瓶颈并复核拟用尺寸。"
+  display_name: "供电、载流与热设计 / Power & Thermal"
+  short_description: "电源与热 · Check rail drop, via current and junction margins"
+  default_prompt: "Use $pcb-current-check · Calculate supply and return margins and identify bottlenecks. / 核算供电和回流余量，指出瓶颈并复核拟用尺寸。"

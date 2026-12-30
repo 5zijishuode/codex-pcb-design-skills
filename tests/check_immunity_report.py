@@ -6,7 +6,8 @@ root=Path(__file__).resolve().parents[1]
 r=Path(sys.argv[1]) if len(sys.argv)>1 else next(p.parent for p in sorted((root/'reports').glob('*/summary.json'),reverse=True) if (p.parent/'report.html').exists() and Path(json.loads(p.read_text(encoding='utf8'))['source']).name=='immunity.json' and json.loads(p.read_text(encoding='utf8'))['demo'])
 s=json.loads((r/'summary.json').read_text(encoding='utf8'))
 assert s['demo'] and s['exit_code']==1
-page=(r/'report.html').read_text(encoding='utf8')
+page=(r/'report.zh.html').read_text(encoding='utf8')
+assert (r/'report.en.html').read_text(encoding='utf8').count('Excess ≈ 5.62 V')==2
 assert page.count('超出约 5.62 V')==2 and '示例验证' in page
 assert page.count('<img ')==8
 for name in re.findall('(?:href|src)="([^"]+)"',page):assert (r/name).is_file(),name

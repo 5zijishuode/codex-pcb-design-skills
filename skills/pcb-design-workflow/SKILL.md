@@ -1,7 +1,13 @@
 ---
 name: pcb-design-workflow
-description: PCB 设计总入口。完成原理图、布局布线、外观优化、合理性审查、功能验证、改版、仿真与投板检查。
+description: PCB 设计总入口。完成原理图、布局布线、外观优化、合理性审查、功能验证、改版、仿真与投板检查。 Design, revise, verify and simulate KiCad PCBs.
 ---
+
+[English](instructions.en.md) | [简体中文](SKILL.md)
+
+**Language / 语言**　Honor the user's explicit language, then the language of their task. For a language-neutral request or the bilingual starter, use `PCB_SKILL_LANG` or the Windows UI language (Chinese → zh, otherwise en). Read [English operating instructions](instructions.en.md) for English tasks. Apply the same detailed constraints below, including linked technical references, in either language. Use the selected language for explanations, findings and deliverables. Pass `--lang en` or `--lang zh` to `pcb.cmd sim`. Keep identifiers, paths, units and raw evidence unchanged.
+
+优先按用户指定语言，其次按任务语言作答。只有技能名或双语预设时依次参考 `PCB_SKILL_LANG` 和系统界面语言。中文环境用简体中文，其他环境用英文。以下中文规则及专项资料对两种语言同样生效，资料中的中文交付要求随本次语言选择调整。仿真时传入相应的 `--lang` 参数。
 
 # KiCad 中文硬件设计工作流
 
@@ -50,11 +56,11 @@ description: PCB 设计总入口。完成原理图、布局布线、外观优化
 
 ## 工具和出处
 
-[原有脚本索引](scripts/README.md)保留 Node 和 KiCad Python 的实例。命令中 `P` 为工程绝对路径，`S` 为本技能的 scripts 目录。脚本默认矩形板框或两层时先确认适用性。[历史经验](references/lessons.md)用于排错。规则冲突时按本项目证据和当前中文入口处理。见[三库来源与取舍](references/sources-zh.md)。
+[原有脚本索引](scripts/README.md)保留 Node 和 KiCad Python 的实例。命令中 `P` 为工程绝对路径，`S` 为本技能的 scripts 目录。脚本默认矩形板框或两层时先确认适用性。[历史经验](references/lessons.md)用于排错。规则冲突时按本项目证据和当前技能入口处理。见[三库来源与取舍](references/sources-zh.md)。
 
 ## 专项仿真与模型核对
 
-**抗扰度代办**　用户说“帮我仿真”“测抗扰度”或描述静电、继电器动作干扰、浪涌、无线干扰时，主动读取工程，选择 cs、rs、esd、eft、surge，区分发射和抗扰。自行建模、写配置、执行、复核并解释，禁止只给教程、只写配置或要求用户操作软件。可独立项目先跑。缺关键资料集中询问，给出已完成项和未验证原因。对照改版时锁定工况、测点和阈值。 按[抗扰度建模与验证](references/immunity-zh.md)执行。由 Codex 运行，交付中文结果，不要求用户配置工具。
+**抗扰度代办**　用户说“帮我仿真”“测抗扰度”或描述静电、继电器动作干扰、浪涌、无线干扰时，主动读取工程，选择 cs、rs、esd、eft、surge，区分发射和抗扰。自行建模、写配置、执行、复核并解释，禁止只给教程、只写配置或要求用户操作软件。可独立项目先跑。缺关键资料集中询问，给出已完成项和未验证原因。对照改版时锁定工况、测点和阈值。 按[抗扰度建模与验证](references/immunity-zh.md)执行。由 Codex 运行，按所选语言交付结果，不要求用户配置工具。
 
 **机箱与电磁兼容**　用户要求机箱散热、自然对流、宽带提取或 EMC 时，先读下方专项说明。按资料配置 enclosure、natural、sparams、emc、conducted，可与既有六项组合。区分强制送风和无风扇工况。宽带和辐射各自校验几何与端口。传导分析使用独立的真实接收网络。分别执行有依据的项目，列明缺失数据、适用范围和未验证项目，不得从示例默认推断用户实机数据。 参见[仿真输入与验收说明](references/enclosure-emc-zh.md)。
 

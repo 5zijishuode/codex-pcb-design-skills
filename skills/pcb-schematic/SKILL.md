@@ -1,7 +1,13 @@
 ---
 name: pcb-schematic
-description: 设计原理图和器件选型，核对供电、接口、引脚、封装、电路工作点与保护模型。
+description: 设计原理图和器件选型，核对供电、接口、引脚、封装、电路工作点与保护模型。 Select parts and check KiCad schematics pin by pin.
 ---
+
+[English](instructions.en.md) | [简体中文](SKILL.md)
+
+**Language / 语言**　Honor the user's explicit language, then the language of their task. For a language-neutral request or the bilingual starter, use `PCB_SKILL_LANG` or the Windows UI language (Chinese → zh, otherwise en). Read [English operating instructions](instructions.en.md) for English tasks. Apply the same detailed constraints below, including linked technical references, in either language. Use the selected language for explanations, findings and deliverables. Pass `--lang en` or `--lang zh` to `pcb.cmd sim`. Keep identifiers, paths, units and raw evidence unchanged.
+
+优先按用户指定语言，其次按任务语言作答。只有技能名或双语预设时依次参考 `PCB_SKILL_LANG` 和系统界面语言。中文环境用简体中文，其他环境用英文。以下中文规则及专项资料对两种语言同样生效，资料中的中文交付要求随本次语言选择调整。仿真时传入相应的 `--lang` 参数。
 
 # 原理图、电路与元件库
 
@@ -43,7 +49,7 @@ description: 设计原理图和器件选型，核对供电、接口、引脚、�
 
 ## 专项仿真与模型核对
 
-**抗扰度代办**　逐口追踪接口、保护器件、屏蔽、机壳地、信号地、供电偏置与受害引脚。记录差模及共模回流，分别建模。核对 TVS 极性、动态残压、结电容、反向电压、脉冲功率曲线、钳位电流方向与偏置。保留真实电源和负载。缺动态模型只给假设范围。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，交付中文结果，不要求用户配置工具。
+**抗扰度代办**　逐口追踪接口、保护器件、屏蔽、机壳地、信号地、供电偏置与受害引脚。记录差模及共模回流，分别建模。核对 TVS 极性、动态残压、结电容、反向电压、脉冲功率曲线、钳位电流方向与偏置。保留真实电源和负载。缺动态模型只给假设范围。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，按所选语言交付结果，不要求用户配置工具。
 
 **机箱与电磁兼容**　核对开关频率、边沿、源阻抗、共模与差模回路、线束及连接器。按实际接法建立测量端阻抗和 LISN，记录 receiver 电压探针。不得把器件电源功率直接当作辐射激励。为每个端口记录信号层、参考层、网络和极性，为各热源记录工况与散热分配。 参见[仿真输入与验收说明](../pcb-design-workflow/references/enclosure-emc-zh.md)。
 

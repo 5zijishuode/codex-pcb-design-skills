@@ -1,7 +1,13 @@
 ---
 name: pcb-current-check
-description: 按负载设计电源与回流通道，复核多层载流、压降、温升、芯片结温和保护器件余量。
+description: 按负载设计电源与回流通道，复核多层载流、压降、温升、芯片结温和保护器件余量。 Check rail drop, via current and junction margins.
 ---
+
+[English](instructions.en.md) | [简体中文](SKILL.md)
+
+**Language / 语言**　Honor the user's explicit language, then the language of their task. For a language-neutral request or the bilingual starter, use `PCB_SKILL_LANG` or the Windows UI language (Chinese → zh, otherwise en). Read [English operating instructions](instructions.en.md) for English tasks. Apply the same detailed constraints below, including linked technical references, in either language. Use the selected language for explanations, findings and deliverables. Pass `--lang en` or `--lang zh` to `pcb.cmd sim`. Keep identifiers, paths, units and raw evidence unchanged.
+
+优先按用户指定语言，其次按任务语言作答。只有技能名或双语预设时依次参考 `PCB_SKILL_LANG` 和系统界面语言。中文环境用简体中文，其他环境用英文。以下中文规则及专项资料对两种语言同样生效，资料中的中文交付要求随本次语言选择调整。仿真时传入相应的 `--lang` 参数。
 
 # 电源与回流载流核查
 
@@ -45,7 +51,7 @@ $S = Join-Path $env:PCB_SKILL_ROOT 'skills'
 
 ## 专项仿真与模型核对
 
-**抗扰度代办**　检查探针正方向和同端口电压，分别按正负极性记录电流、引脚最值、峰值功率、正功与净能量。按温度、持续时间、波形和重复率核对器件曲线，脉冲不得用持续载流规则判定。无热阻抗模型不推算脉冲结温。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，交付中文结果，不要求用户配置工具。
+**抗扰度代办**　检查探针正方向和同端口电压，分别按正负极性记录电流、引脚最值、峰值功率、正功与净能量。按温度、持续时间、波形和重复率核对器件曲线，脉冲不得用持续载流规则判定。无热阻抗模型不推算脉冲结温。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，按所选语言交付结果，不要求用户配置工具。
 
 **机箱与电磁兼容**　从同一工况的铜损与器件耗散建立热源分配表，分清通过板、壳、空气和其他路径的功率。FDS 面热流只填流入气体的部分。核对各口流入流出、热蓄积、测点漂移及温度边界。不得把流体表面温度直接代作结温，也不要把同一份铜损重复加载。 参见[仿真输入与验收说明](../pcb-design-workflow/references/enclosure-emc-zh.md)。
 

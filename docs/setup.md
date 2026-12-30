@@ -4,17 +4,24 @@ Languages: [English](setup.en.md) | **[简体中文](setup.md)**　·　[项目�
 
 适用于 Windows 10/11 x64、本地 NTFS 目录和 Windows PowerShell 5.1。首次从空环境安装约下载 1.9 GB，含第三方程序、Python 包、MCP 构建缓存及 KiCad 模型库，建议预留 12 GB。已有兼容工具会降低下载量。系统没有 Python、Node.js、Java、Git 或 winget 也能开始安装。
 
+## 语言设置与升级
+
+- 安装器和报告入口默认识别 Windows 界面语言，中文环境使用简体中文，其他环境使用英文。8 个技能优先遵循明确的语言要求，再根据任务语言回答。调用名不变，Codex 菜单同时显示中英文。
+- 单次安装可用 `.\setup.cmd -Language zh` 或 `.\setup.cmd -Language en`。使用单文件下载器时把 `-Language zh` 或 `-Language en` 放在最前面。仿真可用 `.\pcb.cmd sim --demo --lang zh` 或 `--lang en` 指定首页。参数优先于当前终端的 `$env:PCB_SKILL_LANG = 'zh'` 或 `'en'`，设为 `'auto'` 恢复自动检测。不改系统全局设置。
+- 打开 `report.html`，点击顶部 **English** 或 **简体中文**。两种语言的页面和图表来自同一次计算，离线查看请保留整个报告目录。程序字段、原始求解日志及用户数据保留原文。部分技术参考资料和工程审查脚本仍使用中文。
+- **从 v1.0.0 升级**　先备份工程。在旧安装目录运行 `.\setup.cmd -Uninstall` 解除旧技能联接，再把 v1.1.0 安装到单独的目录。项目级安装需沿用对应的 `-SkillsDir`。安装器会保护无关的同名技能。要同时保留旧版联接，可另外指定项目级技能目录。
+
 ## 选一个入口
 
 ### 双击安装到当前用户目录
 
-1. 打开 [v1.0.0 正式版](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.0.0)，下载 `Install-Codex-PCB-v1.0.0.cmd`。仅运行可信来源的安装器。可以对照发布页的 `SHA256SUMS.txt` 检查下载文件。
-2. 双击安装器。它会下载并校验对应版本的 ZIP，安装到 `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.0.0`。再次运行会对照压缩包核对已有源文件，发现手工修改时保留原文件并停止。
-3. 等到出现 `Codex Skills 8/8` 和 `Ready`。新开一个 Codex 对话，输入 `$pcb-design-workflow`。没有桌面应用时，可以将工程文件夹拖到安装目录中的 `启动Codex.cmd`。首次使用需要本人登录具备相应权限的账号。
+1. 打开 [v1.1.0 正式版](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.0)，下载 `Install-Codex-PCB-v1.1.0.cmd`。仅运行可信来源的安装器。可以对照发布页的 `SHA256SUMS.txt` 检查下载文件。
+2. 双击安装器。它会下载并校验对应版本的 ZIP，安装到 `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.1.0`。再次运行会对照压缩包核对已有源文件，发现手工修改时保留原文件并停止。
+3. 等到出现 `Codex Skills 8/8` 和 `安装就绪`（英文为 `Ready`）。新开一个 Codex 对话，输入 `$pcb-design-workflow`。没有桌面应用时，可以将工程文件夹拖到安装目录中的 `启动Codex.cmd`。首次使用需要本人登录具备相应权限的账号。
 
 ### 安装到指定盘符
 
-下载同一发布页的 `Codex-PCB-v1.0.0-windows-x64.zip`，先**全部解压**到长期保留的本地目录，例如 `D:\PCB`。打开含 `README.md` 的那一层，双击 `一键安装.cmd`。也可以直接运行同目录的 `setup.cmd`。安装后要保留目录，因为技能通过目录联接引用脚本和示例。
+下载同一发布页的 `Codex-PCB-v1.1.0-windows-x64.zip`，先**全部解压**到长期保留的本地目录，例如 `D:\PCB`。打开含 `README.md` 的那一层，双击 `一键安装.cmd`。也可以直接运行同目录的 `setup.cmd`。安装后要保留目录，因为技能通过目录联接引用脚本和示例。
 
 选择上述任意一种即可。ZIP 包含本项目的脚本、规则和示例，首次安装仍需下载外部工具。首次启动时可按所在组织的策略审阅脚本。安装器没有代码签名，不需要关闭安全软件或永久修改脚本执行策略。
 

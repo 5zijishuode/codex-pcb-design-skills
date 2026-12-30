@@ -1,7 +1,13 @@
 ---
 name: pcb-fab-export
-description: 核对 DFM、装配和测试要求，按需生成并回读 Gerber、钻孔、BOM、贴片与版本资料。
+description: 核对 DFM、装配和测试要求，按需生成并回读 Gerber、钻孔、BOM、贴片与版本资料。 Verify Gerbers, drills, BOM and placement files.
 ---
+
+[English](instructions.en.md) | [简体中文](SKILL.md)
+
+**Language / 语言**　Honor the user's explicit language, then the language of their task. For a language-neutral request or the bilingual starter, use `PCB_SKILL_LANG` or the Windows UI language (Chinese → zh, otherwise en). Read [English operating instructions](instructions.en.md) for English tasks. Apply the same detailed constraints below, including linked technical references, in either language. Use the selected language for explanations, findings and deliverables. Pass `--lang en` or `--lang zh` to `pcb.cmd sim`. Keep identifiers, paths, units and raw evidence unchanged.
+
+优先按用户指定语言，其次按任务语言作答。只有技能名或双语预设时依次参考 `PCB_SKILL_LANG` 和系统界面语言。中文环境用简体中文，其他环境用英文。以下中文规则及专项资料对两种语言同样生效，资料中的中文交付要求随本次语言选择调整。仿真时传入相应的 `--lang` 参数。
 
 # 制造与装配交付
 
@@ -38,7 +44,7 @@ description: 核对 DFM、装配和测试要求，按需生成并回读 Gerber�
 
 ## 专项仿真与模型核对
 
-**抗扰度代办**　仿真交付只归档工程版本、模型来源、配置、工具版本、原始波形、报告和未验项。明确示例、推算、实测的区别。标注各端口、等级和待实验室复核工况。未获生产交付要求时不导出制板文件，不把数值仿真写成合格证明。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，交付中文结果，不要求用户配置工具。
+**抗扰度代办**　仿真交付只归档工程版本、模型来源、配置、工具版本、原始波形、报告和未验项。明确示例、推算、实测的区别。标注各端口、等级和待实验室复核工况。未获生产交付要求时不导出制板文件，不把数值仿真写成合格证明。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，按所选语言交付结果，不要求用户配置工具。
 
 **机箱与电磁兼容**　用输入哈希确认板、叠层、孔铜、端口、机箱和风扇版次。保留 case.smv 的切片同目录依赖、几何、各带激励记录、Touchstone、远场方向图及接收网络。将仿真报告与 Gerber 和装配资料分开，限制传播受许可约束的模型，列出需要样机测试的假设。 参见[仿真输入与验收说明](../pcb-design-workflow/references/enclosure-emc-zh.md)。
 

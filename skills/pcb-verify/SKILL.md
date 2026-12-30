@@ -1,7 +1,13 @@
 ---
 name: pcb-verify
-description: 审查 PCB 设计合理性，核对原理图、几何、ERC、DRC、图板一致性、可制造性和仿真证据。
+description: 审查 PCB 设计合理性，核对原理图、几何、ERC、DRC、图板一致性、可制造性和仿真证据。 Check ERC, DRC, connectivity and assembly risks.
 ---
+
+[English](instructions.en.md) | [简体中文](SKILL.md)
+
+**Language / 语言**　Honor the user's explicit language, then the language of their task. For a language-neutral request or the bilingual starter, use `PCB_SKILL_LANG` or the Windows UI language (Chinese → zh, otherwise en). Read [English operating instructions](instructions.en.md) for English tasks. Apply the same detailed constraints below, including linked technical references, in either language. Use the selected language for explanations, findings and deliverables. Pass `--lang en` or `--lang zh` to `pcb.cmd sim`. Keep identifiers, paths, units and raw evidence unchanged.
+
+优先按用户指定语言，其次按任务语言作答。只有技能名或双语预设时依次参考 `PCB_SKILL_LANG` 和系统界面语言。中文环境用简体中文，其他环境用英文。以下中文规则及专项资料对两种语言同样生效，资料中的中文交付要求随本次语言选择调整。仿真时传入相应的 `--lang` 参数。
 
 # KiCad 验证与审查
 
@@ -45,7 +51,7 @@ python check_reports.py P.kicad_pcb --mode pcb --out review-pcb
 
 ## 专项仿真与模型核对
 
-**抗扰度代办**　核对注入档位、回路、极性与阈值依据，检查时间轴、峰值、能量、群间恢复及空场误差。关键场景做步长、频率或网格加密验证。区分计算失败、超限、无阈值和有证据的范围内结论。无功能监测不得判定复位、数据丢失或认证通过。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，交付中文结果，不要求用户配置工具。
+**抗扰度代办**　核对注入档位、回路、极性与阈值依据，检查时间轴、峰值、能量、群间恢复及空场误差。关键场景做步长、频率或网格加密验证。区分计算失败、超限、无阈值和有证据的范围内结论。无功能监测不得判定复位、数据丢失或认证通过。 按[抗扰度建模与验证](../pcb-design-workflow/references/immunity-zh.md)执行。由 Codex 运行，按所选语言交付结果，不要求用户配置工具。
 
 **机箱与电磁兼容**　核对 FDS 温度漂移、质量流量平衡、网格和观测时长。复核每个子带及端口的能量衰减、S 矩阵重建、无源性、互易性、远场角度采样及功率积分。核查接收机探针、采样步长、窗函数和频率分辨率。区分预评估、实测和标准认证，未测项目不得给通过结论。 参见[仿真输入与验收说明](../pcb-design-workflow/references/enclosure-emc-zh.md)。
 

@@ -4,6 +4,10 @@ Languages: **[English](validation.en.md)** | [简体中文](validation.md)　·�
 
 The release tests ran locally on Windows x64 with KiCad 10.0.8. They used synthetic boards and standalone circuits. See the [setup guide](setup.en.md) for tools and paths. Run the commands from the repository root.
 
+## Bilingual checks in v1.1.0
+
+After running the three complete demo groups below, run `.\pcb.cmd python .\tests\check_languages.py`. It checks language selection, HTML escaping, table values, localized charts and file links across all 16 tasks. `report.html` opens the selected language. `report.zh.html` and `report.en.html` remain available offline. The immunity test checks that both languages show the expected surge violation at both polarities.
+
 ## Installer checks for v1.0.0
 
 - A separate installation used paths containing spaces and Chinese characters and ignored system tools. The tests covered KiCad 10.0.8, Python, both routers, the MCP backend and the solvers. Other runs covered Core with existing KiCad and Node.js installations, offline setup from cache and repeated setup.
@@ -69,11 +73,11 @@ Exit code **0** means the completed calculations found no known limit violations
 
 **Two-port response.** The example excites one port at a time and samples 121 frequencies from 2 to 5 GHz. The plot shows S11 and S21. The passivity check covers the sampled frequencies only.
 
-![S11 and S21 in the openEMS two-port example](images/network.png)
+![S11 and S21 in the openEMS two-port example](images/network.en.png)
 
 **Surge protection.** The example uses a ±500 V combination wave and 10 Ω of added series impedance. For both polarities, the downstream pin reached about 13.62 V in absolute value, roughly 5.62 V above the 8 V example limit. Review the device's dynamic clamping behavior and the physical current loop. The regression test expects to detect this violation, so the test can pass even when the simulated circuit exceeds its limit.
 
-![Positive surge showing pin voltage, clamp voltage, protection branch current and injected current](images/surge.png)
+![Positive surge showing pin voltage, clamp voltage, protection branch current and injected current](images/surge.en.png)
 
 ### Run the regression tests
 

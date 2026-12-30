@@ -1,4 +1,4 @@
 interface:
-  display_name: "制板、装配与版本交付"
-  short_description: "核对 DFM、装配和测试要求，按需生成并回读 Gerber、钻孔、BOM、贴片与版本资料。"
-  default_prompt: "请用 $pcb-fab-export 按交付范围核对制造和装配资料，标明版本与未关闭项。"
+  display_name: "制板、装配与版本交付 / Fabrication Export"
+  short_description: "制造交付 · Verify Gerbers, drills, BOM and placement files"
+  default_prompt: "Use $pcb-fab-export · Prepare and verify the requested fabrication package. / 按交付范围核对制造和装配资料，标明版本与未关闭项。"

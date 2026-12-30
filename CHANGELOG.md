@@ -2,6 +2,12 @@
 
 Languages: [English](CHANGELOG.en.md) | **[简体中文](CHANGELOG.md)**　·　[项目首页](README.md)
 
+## [v1.1.0](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.0) · 2026-12-30
+
+- 8 个技能提供中英文描述、菜单和执行说明，原调用名保持不变。
+- Windows 安装器及诊断工具自动识别界面语言。详见[语言设置与升级](docs/setup.md)。
+- 16 类仿真一次计算即可输出中英文 HTML 页面及图表，支持离线切换。新增[双语回归检查](docs/validation.md)，工具版本及求解判据保持不变。
+
 ## [v1.0.0](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.0.0) · 2026-12-30
 
 首个正式版，面向 Windows x64 和 KiCad 10。开发环境使用 Codex 与 GPT-6.3 Astra（`gpt-6.3-astra`）。

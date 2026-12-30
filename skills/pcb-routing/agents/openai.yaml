@@ -1,4 +1,4 @@
 interface:
-  display_name: "PCB 布线与信号完整性"
-  short_description: "完成多层 PCB 布线与实铜回填，复核参考面、回流、串扰、宽带 S 参数和阻抗约束。"
-  default_prompt: "请用 $pcb-routing 完成指定网络布线并核查回流、实铜与关键尺寸。"
+  display_name: "PCB 布线与信号完整性 / PCB Routing"
+  short_description: "布线 · Route layers and check impedance and returns"
+  default_prompt: "Use $pcb-routing · Route the specified nets and check filled copper and returns. / 完成指定网络布线并核查回流、实铜与关键尺寸。"

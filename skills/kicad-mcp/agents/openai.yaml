@@ -1,4 +1,4 @@
 interface:
-  display_name: "KiCad 工程读写与环境"
-  short_description: "读取、建立和修改 KiCad 工程，检查 MCP、布线和仿真环境，保存后回读比对。"
-  default_prompt: "请用 $kicad-mcp 核对当前工程与工具，按任务范围读写并验证。"
+  display_name: "KiCad 工程读写与环境 / KiCad Project I/O"
+  short_description: "工程读写 · Read, edit and reopen KiCad projects"
+  default_prompt: "Use $kicad-mcp · Check the toolchain and verify my saved KiCad project. / 核对当前工程与工具，按任务范围读写并验证。"
