@@ -1,0 +1,9 @@
+﻿位号,值,封装,板面,页面X_mm,页面Y_mm,角度,不装配,排除BOM,排除坐标,位号在丝印层且启用,位号图层,位号角度
+J1,TEST,未标识库封装,F,53.0,60.0,0.0,False,False,False,True,F.Silkscreen,0.0
+J2,TEST,未标识库封装,F,79.0,60.0,0.0,False,False,False,True,F.Silkscreen,0.0
+J3,TEST,未标识库封装,F,66.0,53.0,0.0,False,False,False,True,F.Silkscreen,0.0
+J4,TEST,未标识库封装,F,66.0,67.0,0.0,False,False,False,True,F.Silkscreen,0.0
+J5,TEST,未标识库封装,F,53.0,55.0,0.0,False,False,False,True,F.Silkscreen,0.0
+J6,TEST,未标识库封装,F,79.0,66.0,0.0,False,False,False,True,F.Silkscreen,0.0
+J7,TEST,未标识库封装,F,53.0,52.0,0.0,False,False,False,True,F.Silkscreen,0.0
+J8,TEST,未标识库封装,F,60.0,52.0,0.0,False,False,False,True,F.Silkscreen,0.0

@@ -1,0 +1,11 @@
+Simplified DC feed and 50 ohm receiver, illustrative only
+Vsrc vin 0 12
+Rsrc vin bus 0.05
+Cs bus 0 1u
+Lf bus sw 5u
+Rcap sw cap 0.15
+Cdec cap 0 470n
+Iload sw 0 pulse(0.1 0.2 1u 80n 80n 1.92u 4u)
+Ccouple sw rx 100n
+Rrx rx 0 50
+.end

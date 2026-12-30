@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCB 布局与装配"
+  short_description: "规划 PCB 分区、接口、去耦和功率环路，检查装配、散热、敏感信号和布线空间。"
+  default_prompt: "请用 $pcb-placement 按器件功能和回流路径完成布局，核对装配与散热。"

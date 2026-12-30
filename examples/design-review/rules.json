@@ -1,0 +1,6 @@
+{"checks":[
+{"net":"SIG0","metric":"min_width_mm","limit":0.25,"source":"演示假设，故意设置高于样板实测值的线宽要求"},
+{"net":"SIG0","metric":"vias","limit":2,"source":"演示假设，只限制本网络过孔数"},
+{"net":"SIG0","metric":"track_mm","limit":40,"source":"演示假设，按全网线段总长核对"},
+{"pads":[["J1","1"],["J2","1"]],"metric":"pad_distance_mm","limit":50,"source":"演示假设，中心距离上限"}
+]}

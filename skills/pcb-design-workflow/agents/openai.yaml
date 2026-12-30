@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCB 设计、审板与仿真"
+  short_description: "PCB 设计总入口。完成原理图、布局布线、外观优化、合理性审查、功能验证、改版、仿真与投板检查。"
+  default_prompt: "请用 $pcb-design-workflow 按我的要求设计或审查 PCB，兼顾功能、电气合理性和图面美观，给出可核实的结果。"

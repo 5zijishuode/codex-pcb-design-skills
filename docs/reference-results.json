@@ -1,0 +1,118 @@
+{
+  "scope": "独立合成示例，不能用于真实产品放行",
+  "jobs": {
+    "enclosure": "有提示待查",
+    "natural": "有提示待查",
+    "sparams": "有提示待查",
+    "emc": "有提示待查",
+    "conducted": "有提示待查",
+    "electrothermal": "计算完成",
+    "transient": "计算完成",
+    "si": "计算完成",
+    "cfd3d": "有提示待查",
+    "junction": "计算完成",
+    "em3d": "有提示待查",
+    "rs": "有提示待查",
+    "cs": "有提示待查",
+    "esd": "有提示待查",
+    "eft": "有提示待查",
+    "surge": "超过限值"
+  },
+  "checks": {
+    "selftest": {
+      "matched_s2p_delay_ns": 0.4999999999999956,
+      "matched_s2p_loss_dB": -1.2857699554043827e-15,
+      "prbs7_eye_V": 1.0000509336433234,
+      "matched_s4p_differential": 0.4999999999999956,
+      "RC_one_tau_V": 0.6321203644504994,
+      "coupled_heat_balance_W": 9.992007221626409e-15,
+      "thermal_feedback_W": 0.004352904913454338,
+      "fine_thermal_peak_C": 72.10156340042985,
+      "reduced_load_peak_C": 66.87316341176268,
+      "buck_half_step_mean_V": 4.359928282897782
+    },
+    "check_3d": {
+      "Poiseuille_relative_L2": 0.018842086180757812,
+      "Tj_one_tau_C": 27.528482235314232,
+      "power_balance_relative": 7.542985843776801e-14,
+      "half_power_Tj_C": 41.463619711347114,
+      "extracted_6layer_mm2": 640.0,
+      "ports": 2,
+      "FDTD_probes": 4,
+      "port_ut_1_samples": 165,
+      "port_ut_2_samples": 165,
+      "port_it_1_samples": 165,
+      "port_it_2_samples": 165,
+      "reject_invalid_port": "端口未落在指定的真实铜面"
+    },
+    "check_advanced": {
+      "forced_volume_m3_s": 0.009000000000000001,
+      "enclosure_mass_error": 4.870892166872429e-05,
+      "natural_mass_error": 0.008292415887630631,
+      "plume_m_s": 0.08079356404845867,
+      "heated_minus_cold_C": 8.649034759907732,
+      "negative_test": "自然对流不允许送风",
+      "s2p_samples": 121,
+      "max_sigma": 0.9808037801153103,
+      "reciprocity": 0.00019349791021480025,
+      "port1_reconstruction": 1.1515870752513256e-16,
+      "port2_reconstruction": 1.4972606587639997e-16,
+      "band_partition": 7,
+      "farfield_power_error": 0.0662959570019791,
+      "2500000000.0_max_dBuV_m": 42.51786546499944,
+      "3500000000.0_max_dBuV_m": 50.083350312546145,
+      "4500000000.0_max_dBuV_m": 51.4816154011427,
+      "one_mVrms_dBuV": 59.999999999305544,
+      "receiver_peak_Hz": 250000.0
+    },
+    "check_immunity": {
+      "contact_A_peak": 7.5,
+      "contact_10_90_ns": 0.7999999999999989,
+      "contact_30ns_A": 4.0,
+      "contact_60ns_A": 2.000000000000001,
+      "eft_half_load_V": 250.0,
+      "eft_count": 3.0,
+      "eft_spacing_us": 10.00000000250991,
+      "eft_10_90_ns": 4.999999999999375,
+      "eft_width_ns": 49.99999999999348,
+      "surge_oc_peak": 499.99929321067634,
+      "surge_oc_virtual_front_us": 1.1999942483458939,
+      "surge_oc_virtual_half_us": 50.00008107457162,
+      "surge_sc_peak": 249.99641547378894,
+      "surge_sc_virtual_front_us": 7.999948758684569,
+      "surge_sc_virtual_half_us": 20.00001855082785,
+      "CS_matched_V": 1.0000000000000002,
+      "esd_refine_V_error": 1.0003595038998725e-06,
+      "esd_refine_J_error": 5.12470478497562e-06,
+      "eft_refine_V_error": 5.514884123036801e-06,
+      "eft_refine_J_error": 3.086662692775022e-06,
+      "surge_refine_V_error": 3.181459120371599e-06,
+      "surge_refine_J_error": 1.895350807523677e-06,
+      "invalid_node_rejected": 1.0
+    }
+  },
+  "routing": [
+    {
+      "engine": "fastroute",
+      "eligible": true,
+      "added_mm": 80.47714,
+      "vias": 6,
+      "segments": {
+        "F.Cu": 12,
+        "In3.Cu": 4,
+        "In2.Cu": 2
+      }
+    },
+    {
+      "engine": "freerouting",
+      "eligible": true,
+      "added_mm": 82.48688,
+      "vias": 6,
+      "segments": {
+        "F.Cu": 6,
+        "In2.Cu": 7,
+        "In3.Cu": 1
+      }
+    }
+  ]
+}

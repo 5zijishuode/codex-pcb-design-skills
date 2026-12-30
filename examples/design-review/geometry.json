@@ -1,0 +1,110 @@
+{
+  "sha256": "1dc093d7630c72cfaf5f942a781ded8b00856dc6d1b06107ae73dbc9dfa29363",
+  "version": "10.0.8",
+  "layers": 6,
+  "nets": {
+    "SIG0": {
+      "track_mm": 35.472789,
+      "min_width_mm": 0.25,
+      "vias": 2,
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ],
+      "pads": 2,
+      "neck_xy_mm": [
+        53.0,
+        60.8471
+      ]
+    },
+    "SIG1": {
+      "track_mm": 15.6034,
+      "min_width_mm": 0.2,
+      "vias": 2,
+      "layers": [
+        "F.Cu",
+        "In3.Cu"
+      ],
+      "pads": 2,
+      "neck_xy_mm": [
+        66.0,
+        67.0
+      ]
+    },
+    "SIG2": {
+      "track_mm": 31.495541,
+      "min_width_mm": 0.2,
+      "vias": 2,
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ],
+      "pads": 2,
+      "neck_xy_mm": [
+        53.0,
+        55.0
+      ]
+    },
+    "POWER": {
+      "track_mm": 7.0,
+      "min_width_mm": 0.6,
+      "vias": 0,
+      "layers": [
+        "F.Cu"
+      ],
+      "pads": 2,
+      "neck_xy_mm": [
+        53.0,
+        52.0
+      ]
+    }
+  },
+  "results": [
+    {
+      "net": "SIG0",
+      "metric": "min_width_mm",
+      "limit": 0.25,
+      "source": "演示假设，故意设置高于样板实测值的线宽要求",
+      "target": "SIG0",
+      "value": 0.25,
+      "status": "满足该项"
+    },
+    {
+      "net": "SIG0",
+      "metric": "vias",
+      "limit": 2,
+      "source": "演示假设，只限制本网络过孔数",
+      "target": "SIG0",
+      "value": 2,
+      "status": "满足该项"
+    },
+    {
+      "net": "SIG0",
+      "metric": "track_mm",
+      "limit": 40,
+      "source": "演示假设，按全网线段总长核对",
+      "target": "SIG0",
+      "value": 35.472789,
+      "status": "满足该项"
+    },
+    {
+      "pads": [
+        [
+          "J1",
+          "1"
+        ],
+        [
+          "J2",
+          "1"
+        ]
+      ],
+      "metric": "pad_distance_mm",
+      "limit": 50,
+      "source": "演示假设，中心距离上限",
+      "target": "J1.1 / J2.1",
+      "value": 26.0,
+      "status": "满足该项"
+    }
+  ],
+  "exit_code": 0
+}

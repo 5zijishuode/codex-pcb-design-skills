@@ -1,0 +1,41 @@
+{
+  "title": "独立风道验证 · 半网格",
+  "cfd3d": {
+    "board_mm": [
+      32,
+      20,
+      2
+    ],
+    "air_height_mm": 8,
+    "cell_mm": 0.5,
+    "ambient_C": 25,
+    "bottom_h_W_m2K": 10,
+    "gradient_Pa_m": 0.04,
+    "rho_kg_m3": 1.184,
+    "nu_m2_s": 1.56E-05,
+    "air_k_W_mK": 0.0262,
+    "cp_J_kgK": 1006,
+    "board_kxy_W_mK": 8,
+    "board_kz_W_mK": 0.45,
+    "board_W": 0.02,
+    "chips": [
+      {
+        "ref": "U1",
+        "corner_mm": [
+          13,
+          7
+        ],
+        "size_mm": [
+          6,
+          6,
+          2
+        ],
+        "W": 0.15,
+        "r_jb_KW": 12,
+        "r_jc_KW": 5,
+        "limit_C": 100
+      }
+    ],
+    "max_steps": 5500
+  }
+}

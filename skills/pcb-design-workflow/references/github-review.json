@@ -1,0 +1,62 @@
+[
+  {
+    "repo": "INTI-CMNB/KiBot",
+    "path": "kibot/out_diff.py",
+    "blob": "7d3147eda75f39a5a7313c06d980ca5217be79b4",
+    "url": "https://github.com/INTI-CMNB/KiBot/blob/master/kibot/out_diff.py"
+  },
+  {
+    "repo": "INTI-CMNB/KiBot",
+    "path": "kibot/pre_drc.py",
+    "blob": "9292473aa77bb7490b7ee9ce9b3dd418c3740132",
+    "url": "https://github.com/INTI-CMNB/KiBot/blob/master/kibot/pre_drc.py"
+  },
+  {
+    "repo": "openscopeproject/InteractiveHtmlBom",
+    "path": "InteractiveHtmlBom/core/ibom.py",
+    "blob": "0fb4667c3af67581a0ea12ad971cabbe5640d31d",
+    "url": "https://github.com/openscopeproject/InteractiveHtmlBom/blob/master/InteractiveHtmlBom/core/ibom.py"
+  },
+  {
+    "repo": "yaqwsx/KiKit",
+    "path": "kikit/fab/common.py",
+    "blob": "ececd6049276ff90c8c3c3af209325473e8574d3",
+    "url": "https://github.com/yaqwsx/KiKit/blob/master/kikit/fab/common.py"
+  },
+  {
+    "repo": "yaqwsx/KiKit",
+    "path": "kikit/fab/jlcpcb.py",
+    "blob": "78840be8bea80fd6c05a13e6f8190d5809eef317",
+    "url": "https://github.com/yaqwsx/KiKit/blob/master/kikit/fab/jlcpcb.py"
+  },
+  {
+    "repo": "grosdode/PCB-design",
+    "path": "PCB_Checklist/pcb_checklist.md",
+    "blob": "aa9f2f52d8e41240f32a45d7fc8ad3ba0d4a1188",
+    "url": "https://github.com/grosdode/PCB-design/blob/main/PCB_Checklist/pcb_checklist.md"
+  },
+  {
+    "repo": "INTI-CMNB/KiBot",
+    "path": "LICENSE",
+    "blob": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+    "url": "https://github.com/INTI-CMNB/KiBot/blob/master/LICENSE"
+  },
+  {
+    "repo": "openscopeproject/InteractiveHtmlBom",
+    "path": "LICENSE",
+    "blob": "6c418b92b55052f60dc1902bddd97506559da31b",
+    "url": "https://github.com/openscopeproject/InteractiveHtmlBom/blob/master/LICENSE"
+  },
+  {
+    "repo": "yaqwsx/KiKit",
+    "path": "LICENCE",
+    "blob": "6df4163de4d0ac52d0be3608d23158e487c1b4fa",
+    "url": "https://github.com/yaqwsx/KiKit/blob/master/LICENCE"
+  },
+  {
+    "repo": "grosdode/PCB-design",
+    "path": "LICENSE",
+    "blob": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+    "url": "https://github.com/grosdode/PCB-design/blob/main/LICENSE"
+  }
+]

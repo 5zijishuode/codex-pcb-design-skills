@@ -1,0 +1,292 @@
+{
+  "title": "通风机箱、无风扇机箱与双端口板独立算例",
+  "enclosure": {
+    "size_mm": [
+      240,
+      160,
+      120
+    ],
+    "cell_mm": 10,
+    "ambient_C": 25,
+    "stop_s": 1.8,
+    "average_from_s": 1.0,
+    "turbulence": "WALE",
+    "blocks": [
+      {
+        "name": "PCB",
+        "xb_mm": [
+          40,
+          200,
+          20,
+          140,
+          20,
+          30
+        ]
+      },
+      {
+        "name": "U1",
+        "xb_mm": [
+          60,
+          120,
+          40,
+          100,
+          30,
+          50
+        ],
+        "W": 1.8,
+        "face": "+z"
+      },
+      {
+        "name": "竖向挡板",
+        "xb_mm": [
+          140,
+          150,
+          0,
+          100,
+          30,
+          80
+        ]
+      },
+      {
+        "name": "U2",
+        "xb_mm": [
+          160,
+          190,
+          70,
+          120,
+          30,
+          50
+        ],
+        "W": 0.6,
+        "face": "+z"
+      },
+      {
+        "name": "上部横梁",
+        "xb_mm": [
+          100,
+          110,
+          70,
+          160,
+          90,
+          120
+        ]
+      }
+    ],
+    "vents": [
+      {
+        "xb_mm": [
+          0,
+          0,
+          30,
+          130,
+          30,
+          90
+        ],
+        "inlet_m_s": 1.5
+      },
+      {
+        "xb_mm": [
+          240,
+          240,
+          30,
+          130,
+          60,
+          110
+        ]
+      }
+    ],
+    "sensors": [
+      {
+        "name": "U1 上方",
+        "xyz_mm": [
+          95,
+          75,
+          65
+        ]
+      },
+      {
+        "name": "挡板背面",
+        "xyz_mm": [
+          175,
+          85,
+          65
+        ]
+      },
+      {
+        "name": "上排气口",
+        "xyz_mm": [
+          235,
+          75,
+          95
+        ]
+      }
+    ]
+  },
+  "natural": {
+    "size_mm": [
+      240,
+      160,
+      120
+    ],
+    "cell_mm": 10,
+    "ambient_C": 25,
+    "stop_s": 9,
+    "average_from_s": 6,
+    "turbulence": "WALE",
+    "blocks": [
+      {
+        "name": "PCB",
+        "xb_mm": [
+          40,
+          200,
+          20,
+          140,
+          20,
+          30
+        ]
+      },
+      {
+        "name": "U1",
+        "xb_mm": [
+          60,
+          120,
+          40,
+          100,
+          30,
+          50
+        ],
+        "W": 0.54,
+        "face": "+z"
+      }
+    ],
+    "vents": [
+      {
+        "xb_mm": [
+          0,
+          0,
+          30,
+          130,
+          10,
+          70
+        ]
+      },
+      {
+        "xb_mm": [
+          240,
+          240,
+          30,
+          130,
+          60,
+          110
+        ]
+      }
+    ],
+    "sensors": [
+      {
+        "name": "U1 上方",
+        "xyz_mm": [
+          95,
+          75,
+          65
+        ]
+      },
+      {
+        "name": "上部空气",
+        "xyz_mm": [
+          125,
+          75,
+          105
+        ]
+      }
+    ]
+  },
+  "sparams": {
+    "board": "port2.kicad_pcb",
+    "frequency_Hz": 5000000000,
+    "cell_mm": 0.5,
+    "padding_mm": 8,
+    "ports": [
+      {
+        "xy_mm": [
+          54,
+          60
+        ],
+        "signal_layer": "F.Cu",
+        "signal_net": "SIG",
+        "reference_layer": "B.Cu",
+        "reference_net": "GND",
+        "ohm": 50
+      },
+      {
+        "xy_mm": [
+          78,
+          60
+        ],
+        "signal_layer": "F.Cu",
+        "signal_net": "SIG",
+        "reference_layer": "B.Cu",
+        "reference_net": "GND",
+        "ohm": 50
+      }
+    ],
+    "boundary": "PML_8",
+    "start_Hz": 2000000000.0,
+    "points": 121
+  },
+  "emc": {
+    "board": "port2.kicad_pcb",
+    "frequency_Hz": 5000000000,
+    "cell_mm": 0.5,
+    "padding_mm": 8,
+    "ports": [
+      {
+        "xy_mm": [
+          54,
+          60
+        ],
+        "signal_layer": "F.Cu",
+        "signal_net": "SIG",
+        "reference_layer": "B.Cu",
+        "reference_net": "GND",
+        "ohm": 50
+      },
+      {
+        "xy_mm": [
+          78,
+          60
+        ],
+        "signal_layer": "F.Cu",
+        "signal_net": "SIG",
+        "reference_layer": "B.Cu",
+        "reference_net": "GND",
+        "ohm": 50
+      }
+    ],
+    "boundary": "PML_8",
+    "drive_port": 1,
+    "frequencies_Hz": [
+      2500000000.0,
+      3500000000.0,
+      4500000000.0
+    ],
+    "incident_dBm": [
+      -30,
+      -30,
+      -30
+    ],
+    "distance_m": 3,
+    "angle_step_deg": 10
+  },
+  "conducted": {
+    "netlist": "emi.cir",
+    "vectors": [
+      "v(rx)"
+    ],
+    "receiver": "v(rx)",
+    "max_step_s": 5e-09,
+    "stop_s": 0.0004,
+    "measure_from_s": 0.0002,
+    "start_Hz": 150000,
+    "end_Hz": 10000000.0
+  }
+}

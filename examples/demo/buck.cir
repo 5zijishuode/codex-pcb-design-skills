@@ -1,0 +1,15 @@
+Illustrative asynchronous buck, switch + freewheel diode + ESR
+Vin supply 0 12
+Vgate gate 0 PULSE(0 5 1u 10n 10n 3.95u 10u)
+S1 supply sw gate 0 SWMOD
+.model SWMOD SW(Ron=0.12 Roff=1e8 Vt=2.5 Vh=0.2)
+Dfree 0 sw DFAST
+.model DFAST D(IS=50n RS=0.02 N=1.12 Cjo=30p Tt=5n)
+Cpar sw 0 100p
+Lout sw end 47u
+Rw end out 0.06
+Rcap out cout 0.04
+Cout cout 0 47u
+Rload out 0 5
+.options method=gear reltol=0.0001
+.end

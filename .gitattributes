@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.cmd text eol=crlf
+# Keep example input bytes stable for the stored SHA-256 evidence.
+*.kicad_pcb -text whitespace=cr-at-eol
+*.kicad_pro -text whitespace=cr-at-eol
+*.cir -text whitespace=cr-at-eol

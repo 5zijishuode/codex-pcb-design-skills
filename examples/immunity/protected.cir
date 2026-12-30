@@ -1,0 +1,13 @@
+Illustrative protected signal input - synthetic component values
+Rpath jack path 0.35
+Lpath path line 3n
+Cjack jack 0 20p
+Vtvs line clamp 0
+Dpos clamp mid DZ
+Dneg 0 mid DZ
+.model DZ D(Is=1n N=1.3 Rs=0.08 Bv=6 Ibv=1m Cjo=35p)
+Rfilter line pin 100
+Cfilter pin 0 470p
+Rinput pin 0 100k
+.options method=gear reltol=1e-5
+.end

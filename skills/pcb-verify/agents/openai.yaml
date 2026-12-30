@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCB 合理性与投板审查"
+  short_description: "审查 PCB 设计合理性，核对原理图、几何、ERC、DRC、图板一致性、可制造性和仿真证据。"
+  default_prompt: "请用 $pcb-verify 只读审查当前工程，列出有位置和证据的风险、建议与未验证项。"

@@ -1,0 +1,179 @@
+{
+  "title": "抗扰度预评估 · 双端口 PCB 与独立保护电路",
+  "rs": {
+    "board": "port2.kicad_pcb",
+    "frequency_Hz": 5000000000,
+    "cell_mm": 0.5,
+    "padding_mm": 8,
+    "ports": [
+      {
+        "xy_mm": [
+          54,
+          60
+        ],
+        "signal_layer": "F.Cu",
+        "signal_net": "SIG",
+        "reference_layer": "B.Cu",
+        "reference_net": "GND",
+        "ohm": 50
+      },
+      {
+        "xy_mm": [
+          78,
+          60
+        ],
+        "signal_layer": "F.Cu",
+        "signal_net": "SIG",
+        "reference_layer": "B.Cu",
+        "reference_net": "GND",
+        "ohm": 50
+      }
+    ],
+    "boundary": "PML_8",
+    "start_Hz": 2000000000.0,
+    "points": 31,
+    "field_V_m_rms": 3,
+    "incidence": [
+      {
+        "direction": "+x",
+        "polarization": "z"
+      }
+    ]
+  },
+  "cs": {
+    "netlist": "protected.cir",
+    "pin": "jack",
+    "return": "0",
+    "probes": [
+      "v(pin)",
+      "v(clamp)",
+      "i(vtvs)"
+    ],
+    "open_V_rms": 2,
+    "source_ohm": 150,
+    "coupling_F": 1e-07,
+    "start_Hz": 150000.0,
+    "stop_Hz": 80000000.0,
+    "points": 1601,
+    "limits": {
+      "v(pin)": 2.0
+    }
+  },
+  "esd": {
+    "netlist": "protected.cir",
+    "pin": "jack",
+    "return": "0",
+    "probes": [
+      "v(pin)",
+      "v(clamp)",
+      "i(vtvs)"
+    ],
+    "limits": {
+      "v(pin)": {
+        "min": -8,
+        "max": 8
+      },
+      "v(clamp)": {
+        "min": -20,
+        "max": 20
+      },
+      "i(vtvs)": {
+        "min": -60,
+        "max": 60
+      }
+    },
+    "energy": [
+      {
+        "part": "Dpos + Dneg",
+        "voltage": "v(clamp)",
+        "current": "i(vtvs)",
+        "limit_J": 0.03
+      }
+    ],
+    "polarities": [
+      1,
+      -1
+    ],
+    "level_V": 2000
+  },
+  "eft": {
+    "netlist": "protected.cir",
+    "pin": "jack",
+    "return": "0",
+    "probes": [
+      "v(pin)",
+      "v(clamp)",
+      "i(vtvs)"
+    ],
+    "limits": {
+      "v(pin)": {
+        "min": -8,
+        "max": 8
+      },
+      "v(clamp)": {
+        "min": -20,
+        "max": 20
+      },
+      "i(vtvs)": {
+        "min": -60,
+        "max": 60
+      }
+    },
+    "energy": [
+      {
+        "part": "Dpos + Dneg",
+        "voltage": "v(clamp)",
+        "current": "i(vtvs)",
+        "limit_J": 0.03
+      }
+    ],
+    "polarities": [
+      1,
+      -1
+    ],
+    "level_V": 500,
+    "source_ohm": 50,
+    "rate_Hz": 100000,
+    "pulses": 75,
+    "bursts": 2,
+    "burst_period_s": 0.3
+  },
+  "surge": {
+    "netlist": "protected.cir",
+    "pin": "jack",
+    "return": "0",
+    "probes": [
+      "v(pin)",
+      "v(clamp)",
+      "i(vtvs)"
+    ],
+    "limits": {
+      "v(pin)": {
+        "min": -8,
+        "max": 8
+      },
+      "v(clamp)": {
+        "min": -20,
+        "max": 20
+      },
+      "i(vtvs)": {
+        "min": -60,
+        "max": 60
+      }
+    },
+    "energy": [
+      {
+        "part": "Dpos + Dneg",
+        "voltage": "v(clamp)",
+        "current": "i(vtvs)",
+        "limit_J": 0.03
+      }
+    ],
+    "polarities": [
+      1,
+      -1
+    ],
+    "level_V": 500,
+    "additional_ohm": 10
+  }
+}
