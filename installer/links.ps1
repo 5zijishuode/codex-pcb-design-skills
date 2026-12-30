@@ -5,10 +5,23 @@ param(
     [switch]$Preflight, [switch]$Uninstall
 )
 function Get-PcbText([string]$En, [string]$Zh) {
-    if ($env:PCB_SKILL_LANG -match '^zh([-_]|$)' -or
-        ((!$env:PCB_SKILL_LANG -or $env:PCB_SKILL_LANG -eq 'auto') -and (Get-UICulture).TwoLetterISOLanguageName -eq 'zh')) { return $Zh }
+    if ($pcbLocale -match '^zh([-_]|$)') { return $Zh }
     return $En
 }
+function Get-PcbLocale {
+    if ($env:PCB_SKILL_LANG -and $env:PCB_SKILL_LANG -ne 'auto') { return $env:PCB_SKILL_LANG }
+    # Windows PowerShell can use its own UI resources even in a Chinese desktop session.
+    try {
+        $override = Get-WinUILanguageOverride -ErrorAction Stop
+        if ($override.Name) { return $override.Name }
+        $preferred = @(Get-WinUserLanguageList -ErrorAction Stop)[0].LanguageTag
+        if ($preferred) { return $preferred }
+    } catch {
+        # The International module may be unavailable on managed Windows images.
+    }
+    return [Globalization.CultureInfo]::InstalledUICulture.Name
+}
+$pcbLocale = Get-PcbLocale
 $ErrorActionPreference = 'Stop'
 $names = @('pcb-design-workflow','kicad-mcp','pcb-schematic','pcb-placement',
            'pcb-routing','pcb-current-check','pcb-verify','pcb-fab-export')

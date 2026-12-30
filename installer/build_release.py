@@ -49,5 +49,5 @@ def build(tag, dest):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        raise SystemExit("python installer/build_release.py v1.1.0 OUTPUT_DIRECTORY")
+        raise SystemExit("python installer/build_release.py v1.1.1 OUTPUT_DIRECTORY")
     build(sys.argv[1], Path(sys.argv[2]).resolve())

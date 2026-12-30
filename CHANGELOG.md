@@ -2,6 +2,10 @@
 
 Languages: [English](CHANGELOG.en.md) | **[简体中文](CHANGELOG.md)**　·　[项目首页](README.md)
 
+## [v1.1.1](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.1) · 2026-12-30
+
+安装器优先读取 Windows 界面语言替代设置和首选语言列表，缺失时采用系统安装语言。修复中文桌面下 PowerShell 使用英文资源导致安装开头显示英文的问题。
+
 ## [v1.1.0](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.0) · 2026-12-30
 
 - 8 个技能提供中英文描述、菜单和执行说明，原调用名保持不变。

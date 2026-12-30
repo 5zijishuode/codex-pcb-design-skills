@@ -9,19 +9,19 @@ Use Windows 10 or 11 x64, a local NTFS folder and Windows PowerShell 5.1. On a c
 - Setup and the report launcher detect Windows display language. Chinese locales use Simplified Chinese. Other locales use English. The eight skills follow an explicit language request first, then the language of the task. Their names stay the same and their Codex menu labels show both languages.
 - Use `.\setup.cmd -Language en` or `.\setup.cmd -Language zh` for one run. With the downloaded single file, put `-Language en` or `-Language zh` first. Run `.\pcb.cmd sim --demo --lang en` or `--lang zh` to select the initial report page. These options override `$env:PCB_SKILL_LANG = 'en'` or `'zh'` for that command. Set the variable to `'auto'` to resume detection. No global setting changes.
 - Open `report.html` and select **English** or **简体中文**. Keep the entire output folder together. Both pages and their localized charts use the same calculation. Machine-readable keys, original solver logs and user data are preserved. Some technical references and engineering audit scripts remain in Chinese.
-- **Upgrading from v1.0.0** · Back up your projects. In the old installation run `.\setup.cmd -Uninstall` to unlink its skills, then install v1.1.0 in its own folder. Reuse the same `-SkillsDir` for project-specific installations. Existing unrelated skills are protected. To keep the previous installation linked, use a different project-specific skills folder instead.
+- **Upgrading from v1.0.0 or v1.1.0** · Back up your projects. In the old installation run `.\setup.cmd -Uninstall` to unlink its skills, then install v1.1.1 in its own folder. Reuse the same `-SkillsDir` for project-specific installations. Existing unrelated skills are protected. To keep the previous installation linked, use a different project-specific skills folder instead.
 
 ## Choose an installation method
 
 ### Install in your user profile
 
-1. Download `Install-Codex-PCB-v1.1.0.cmd` from the [v1.1.0 release](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.0). Check the file against `SHA256SUMS.txt` on the same page. Run installers only from a trusted source.
-2. Double-click the file. It downloads and verifies the matching ZIP and installs the toolkit in `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.1.0`. On a repeat run, the installer checks existing source files against the archive. If it finds local edits, it preserves them and stops.
+1. Download `Install-Codex-PCB-v1.1.1.cmd` from the [v1.1.1 release](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.1). Check the file against `SHA256SUMS.txt` on the same page. Run installers only from a trusted source.
+2. Double-click the file. It downloads and verifies the matching ZIP and installs the toolkit in `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.1.1`. On a repeat run, the installer checks existing source files against the archive. If it finds local edits, it preserves them and stops.
 3. Wait for `Codex Skills 8/8` and `Ready`. Start a new Codex conversation and type `$pcb-design-workflow` followed by your task. Without the desktop app, drag a project folder onto `启动Codex.cmd` in the installation folder. Sign in with your own account when prompted.
 
 ### Choose a different drive
 
-From the same release, download `Codex-PCB-v1.1.0-windows-x64.zip`. **Extract the entire ZIP** to a permanent folder such as `D:\PCB`. In the folder containing `README.md`, double-click `setup.cmd` or `一键安装.cmd`. Keep the folder in place because the skills use directory junctions to reach their scripts and examples.
+From the same release, download `Codex-PCB-v1.1.1-windows-x64.zip`. **Extract the entire ZIP** to a permanent folder such as `D:\PCB`. In the folder containing `README.md`, double-click `setup.cmd` or `一键安装.cmd`. Keep the folder in place because the skills use directory junctions to reach their scripts and examples.
 
 Choose one of these methods. The ZIP includes scripts, rules and examples. Setup downloads external tools on first use. The installer is unsigned. Review the scripts according to your organization's policy. Leave security software enabled and keep the system execution policy in place.
 

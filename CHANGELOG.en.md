@@ -2,6 +2,10 @@
 
 Languages: **[English](CHANGELOG.en.md)** | [简体中文](CHANGELOG.md)　·　[Project home](README.en.md)
 
+## [v1.1.1](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.1) · 2026-12-30
+
+The installer now checks the Windows display language override and preferred language list before falling back to the installed UI language. This fixes English startup messages on Chinese desktops where Windows PowerShell uses English resources.
+
 ## [v1.1.0](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.0) · 2026-12-30
 
 - All eight skills have bilingual descriptions, menu labels and operating instructions. Existing invocation names stay the same.

@@ -2,7 +2,7 @@
 
 Languages: [English](README.en.md) | **[简体中文](README.md)**
 
-**[下载 v1.1.0 正式版](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.0)**　·　[Windows 单文件安装器](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Install-Codex-PCB-v1.1.0.cmd)　·　[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Codex-PCB-v1.1.0-windows-x64.zip)　·　[更新记录](CHANGELOG.md)
+**[下载 v1.1.1 正式版](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.1)**　·　[Windows 单文件安装器](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.1/Install-Codex-PCB-v1.1.1.cmd)　·　[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.1/Codex-PCB-v1.1.1-windows-x64.zip)　·　[更新记录](CHANGELOG.md)
 
 用中文把硬件需求交给 Codex，围绕 **KiCad 10** 完成原理图、PCB 布局布线、工程审查、仿真与制造资料准备。8 个技能共用一个入口 `$pcb-design-workflow`，可以从零设计，也可以接手已有工程的某一步。
 
@@ -20,8 +20,8 @@ Languages: [English](README.en.md) | **[简体中文](README.md)**
 
 | 想怎么装 | 操作 |
 |---|---|
-| 双击安装 | 下载 [Install-Codex-PCB-v1.1.0.cmd](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Install-Codex-PCB-v1.1.0.cmd)，核对[校验值](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/SHA256SUMS.txt)，双击。程序放在 `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.1.0`。 |
-| 指定盘符 | 下载[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Codex-PCB-v1.1.0-windows-x64.zip)，**先全部解压**到长期保留的目录，再双击 `一键安装.cmd` 或 `setup.cmd`。 |
+| 双击安装 | 下载 [Install-Codex-PCB-v1.1.1.cmd](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.1/Install-Codex-PCB-v1.1.1.cmd)，核对[校验值](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.1/SHA256SUMS.txt)，双击。程序放在 `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.1.1`。 |
+| 指定盘符 | 下载[完整项目 ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.1/Codex-PCB-v1.1.1-windows-x64.zip)，**先全部解压**到长期保留的目录，再双击 `一键安装.cmd` 或 `setup.cmd`。 |
 | 已经克隆仓库 | 更新到正式版本后，在仓库根目录运行 `.\setup.cmd`。按需使用 `.\setup.cmd -Profile Core` 只装设计工具。 |
 
 安装器检查同名技能，按需配置 Codex CLI、KiCad 10、Python、Node.js、KiCad MCP、两套布线引擎和仿真工具。自检还会用示例板验证 DRC 和引脚连接。看到 **Codex Skills 8/8** 和 **安装就绪**（英文为 **Ready**） 后，新开 Codex 对话。如果电脑上没有桌面应用，可把工程目录拖到 `启动Codex.cmd` 上使用命令行。首次登录由本人完成。

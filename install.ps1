@@ -14,14 +14,28 @@ param(
     [switch]$Uninstall
 )
 function Get-PcbText([string]$En, [string]$Zh) {
-    if ($env:PCB_SKILL_LANG -match '^zh([-_]|$)' -or
-        ((!$env:PCB_SKILL_LANG -or $env:PCB_SKILL_LANG -eq 'auto') -and (Get-UICulture).TwoLetterISOLanguageName -eq 'zh')) { return $Zh }
+    if ($pcbLocale -match '^zh([-_]|$)') { return $Zh }
     return $En
 }
 
 $previousLanguage = $env:PCB_SKILL_LANG
 try {
 if ($Language -ne 'auto') { $env:PCB_SKILL_LANG = $Language }
+function Get-PcbLocale {
+    if ($env:PCB_SKILL_LANG -and $env:PCB_SKILL_LANG -ne 'auto') { return $env:PCB_SKILL_LANG }
+    # Windows PowerShell can use its own UI resources even in a Chinese desktop session.
+    try {
+        $override = Get-WinUILanguageOverride -ErrorAction Stop
+        if ($override.Name) { return $override.Name }
+        $preferred = @(Get-WinUserLanguageList -ErrorAction Stop)[0].LanguageTag
+        if ($preferred) { return $preferred }
+    } catch {
+        # The International module may be unavailable on managed Windows images.
+    }
+    return [Globalization.CultureInfo]::InstalledUICulture.Name
+}
+$pcbLocale = Get-PcbLocale
+$env:PCB_SKILL_LANG = $pcbLocale
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $links = Join-Path $PSScriptRoot 'installer\links.ps1'
@@ -100,7 +114,7 @@ if (!$Profile) { $Profile = 'Full' }
 if (!(Test-Path -LiteralPath $entry) -or !(Test-Path -LiteralPath $lockFile)) {
     throw (Get-PcbText 'Extract the entire release ZIP before launching setup.cmd.' '请先完整解压 ZIP，再运行 setup.cmd。')
 }
-Write-Host "Codex PCB 1.1.0 / $Profile / Windows x64"
+Write-Host "Codex PCB 1.1.1 / $Profile / Windows x64"
 Write-Host (Get-PcbText "Skills: $SkillsDir" "技能目录  $SkillsDir")
 Write-Host (Get-PcbText "Cache:  $CacheDir" "下载缓存  $CacheDir")
 Write-Host (Get-PcbText 'Detect and install Codex CLI, KiCad 10, Python libraries, Node, KiCad MCP, both routers and Java.' '检测并安装 Codex CLI、KiCad 10、Python 库、Node、KiCad MCP、两个布线器和 Java。')

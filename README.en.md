@@ -2,7 +2,7 @@
 
 Languages: **[English](README.en.md)** | [简体中文](README.md)
 
-**[Release v1.1.0](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.0)** · [Windows installer](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Install-Codex-PCB-v1.1.0.cmd) · [Project ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Codex-PCB-v1.1.0-windows-x64.zip) · [Changelog](CHANGELOG.en.md)
+**[Release v1.1.1](https://github.com/5zijishuode/codex-pcb-design-skills/releases/tag/v1.1.1)** · [Windows installer](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.1/Install-Codex-PCB-v1.1.1.cmd) · [Project ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.1/Codex-PCB-v1.1.1-windows-x64.zip) · [Changelog](CHANGELOG.en.md)
 
 Describe the board you need or open an existing **KiCad 10** project. With one entry point, `$pcb-design-workflow`, Codex can use eight skills to draw schematics, place and route components, review revisions, run simulations and prepare manufacturing files.
 
@@ -18,8 +18,8 @@ Use Windows 10 or 11 x64. A full installation on a clean machine downloads about
 
 | Installation method | What to do |
 |---|---|
-| Double-click installer | Download [Install-Codex-PCB-v1.1.0.cmd](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Install-Codex-PCB-v1.1.0.cmd), verify it against [SHA256SUMS.txt](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/SHA256SUMS.txt) and double-click it. It installs under `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.1.0`. |
-| Choose a drive or folder | Download the [project ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.0/Codex-PCB-v1.1.0-windows-x64.zip), **extract all files** to a permanent local folder and double-click `setup.cmd` or `一键安装.cmd`. |
+| Double-click installer | Download [Install-Codex-PCB-v1.1.1.cmd](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.1/Install-Codex-PCB-v1.1.1.cmd), verify it against [SHA256SUMS.txt](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.1/SHA256SUMS.txt) and double-click it. It installs under `%LOCALAPPDATA%\CodexPCB\Codex-PCB-v1.1.1`. |
+| Choose a drive or folder | Download the [project ZIP](https://github.com/5zijishuode/codex-pcb-design-skills/releases/download/v1.1.1/Codex-PCB-v1.1.1-windows-x64.zip), **extract all files** to a permanent local folder and double-click `setup.cmd` or `一键安装.cmd`. |
 | Use a Git checkout | From the repository root at the release tag, run `.\setup.cmd`. For design and review without the optional simulation tools, run `.\setup.cmd -Profile Core`. |
 
 Setup checks for skill name conflicts, configures missing tools and runs a design rule check (DRC) and a pin connectivity test on a sample board. Once you see **Codex Skills 8/8** and **Ready**, start a new Codex conversation. If you use the CLI, drag your project folder onto `启动Codex.cmd` and sign in when prompted.

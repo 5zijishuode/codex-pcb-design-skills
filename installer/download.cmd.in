@@ -13,7 +13,8 @@ if /i "%~1"=="-Language" if /i "%~2"=="en" set "PCB_SKILL_LANG=en"
   "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue';" ^
   "$base=$env:PCB_BASE; [void][IO.Directory]::CreateDirectory($base);" ^
   "$archive=Join-Path $base $env:PCB_ARCHIVE; $app=Join-Path $base $env:PCB_RELEASE;" ^
-  "function Get-PcbText($en,$zh){if($env:PCB_SKILL_LANG -match '^zh([-_]|$)' -or ((!$env:PCB_SKILL_LANG -or $env:PCB_SKILL_LANG -eq 'auto') -and (Get-UICulture).TwoLetterISOLanguageName -eq 'zh')){return [Uri]::UnescapeDataString($zh)};return $en};" ^
+  "function Get-PcbLocale {if ($env:PCB_SKILL_LANG -and $env:PCB_SKILL_LANG -ne 'auto'){return $env:PCB_SKILL_LANG};try{$ov=Get-WinUILanguageOverride -ErrorAction Stop;if($ov.Name){return $ov.Name};$pref=@(Get-WinUserLanguageList -ErrorAction Stop)[0].LanguageTag;if($pref){return $pref}}catch{};return [Globalization.CultureInfo]::InstalledUICulture.Name};$pcbLocale=Get-PcbLocale;" ^
+  "function Get-PcbText($en,$zh){if($pcbLocale -match '^zh([-_]|$)'){return [Uri]::UnescapeDataString($zh)};return $en};" ^
   "Write-Host (Get-PcbText 'Downloading and verifying the package. Allow 12 GB and internet access on first setup. Folder' '%%E6%%AD%%A3%%E5%%9C%%A8%%E8%%8E%%B7%%E5%%8F%%96%%E5%%B9%%B6%%E9%%AA%%8C%%E8%%AF%%81%%E5%%AE%%89%%E8%%A3%%85%%E5%%8C%%85%%E3%%80%%82%%E9%%A6%%96%%E6%%AC%%A1%%E5%%AE%%89%%E8%%A3%%85%%E9%%9C%%80%%E8%%81%%94%%E7%%BD%%91%%EF%%BC%%8C%%E5%%BB%%BA%%E8%%AE%%AE%%E9%%A2%%84%%E7%%95%%99%%2012%%20GB%%E3%%80%%82%%E6%%9C%%AC%%E5%%9C%%B0%%E7%%9B%%AE%%E5%%BD%%95') $app;" ^
   "function Get-Digest($stream){$sha=[Security.Cryptography.SHA256]::Create();try{return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','')}finally{$stream.Dispose();$sha.Dispose()}};" ^
   "if(!(Test-Path -LiteralPath $archive) -or (Get-Digest ([IO.File]::OpenRead($archive))) -ne $env:PCB_SHA){" ^

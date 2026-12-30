@@ -83,7 +83,7 @@ class Setup:
             raise ValueError(msg("请选择独立的工具目录", "Choose a separate tool folder"))
         self.tools.mkdir(parents=True, exist_ok=True)
         self.full = args.profile == "full"
-        self.state = {"version": "1.1.0", "profile": args.profile, "tools": str(self.tools),
+        self.state = {"version": "1.1.1", "profile": args.profile, "tools": str(self.tools),
                       "skills": str(args.skills.resolve())}
         self.repair = None
         if args.repair:
@@ -352,7 +352,7 @@ def main():
     STATE.mkdir(exist_ok=True)
     with (STATE / "install.log").open("a", encoding="utf-8") as log,\
             contextlib.redirect_stdout(Tee(sys.stdout, log)):
-        print(f"\n{time.strftime('%Y-%m-%d %H:%M:%S')}  Codex PCB 1.1.0  {args.profile}")
+        print(f"\n{time.strftime('%Y-%m-%d %H:%M:%S')}  Codex PCB 1.1.1  {args.profile}")
         try:
             Setup(args).install()
         except (Exception, KeyboardInterrupt) as e:
